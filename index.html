@@ -2,6 +2,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skyfood — Wood-Fired Mediterranean Fine Dining</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" sizes="180x180" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@300..800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <script>
@@ -191,21 +194,6 @@ a[class*="rounded-full"]:active,button[class*="rounded-full"]:active,.btn:active
 .marquee i{font-style:normal;color:#e8915f;font-size:.7rem}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* Bento signatures */
-.bento{display:grid;gap:1rem;grid-template-columns:1fr;grid-auto-rows:24rem}
-@media(min-width:640px){.bento{grid-template-columns:1fr 1fr}}
-@media(min-width:1024px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:21rem}.bento>:nth-child(1){grid-area:span 2/span 2}.bento>:nth-child(4){grid-column:span 2}}
-.bento article{position:relative;border:0;border-radius:1.75rem;background:#140c09}
-.bento article>div:first-child{position:absolute;inset:0;aspect-ratio:auto}
-.bento article>div:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(12 7 5/.94) 8%,rgb(12 7 5/.45) 45%,transparent 70%)}
-.bento article>div:first-child>span{z-index:2}
-.bento article>div:first-child>span:last-child{top:.75rem;right:.75rem;bottom:auto}
-.bento article>div:last-child{position:relative;z-index:1;justify-content:flex-end;pointer-events:none}
-.bento article :is(h3,p,.t-accent-text){color:#fff}
-.bento article .t-accent-text{opacity:.7}
-.bento article p{opacity:.78}
-.bento>:nth-child(1) h3{font-size:clamp(2rem,3.5vw,3.25rem);line-height:1}
-
 /* Dining spaces mosaic */
 .spaces{display:grid;gap:1rem;grid-template-columns:1fr;grid-auto-rows:19rem}
 @media(min-width:768px){.spaces{grid-template-columns:repeat(6,1fr)}.spaces>*{grid-column:span 2}.spaces>:nth-child(1),.spaces>:nth-child(4){grid-column:span 4}.spaces>:nth-child(5){grid-column:span 6}}
@@ -244,10 +232,85 @@ footer{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.js .reveal-up{opacity:1;translate:none;transition:none}.js .enter,.dish,.marquee div,#theme-popover,#mobile-drawer:not([hidden]){animation:none}}
 @media(prefers-reduced-transparency:reduce){#main-navbar.glass-nav-scrolled>div:first-child{background:var(--t-surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
+  <style id="noir">
+body{background:var(--t-bg);color:var(--t-text)}
+::selection{background:var(--t-primary);color:var(--t-on-primary)}
+/* grain */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--t-primary);transform-origin:left;transform:scaleX(0);z-index:70}
+
+/* intro curtain: CSS only, so it always lifts */
+.intro{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#080605;color:#f4ede4;pointer-events:none;animation:curtain .9s cubic-bezier(.76,0,.24,1) 1.1s forwards}
+.intro span{font:italic clamp(3.5rem,12vw,9rem)/1 "Instrument Serif",serif;animation:rise .8s var(--ease) both}
+.intro bdi{font-size:1.8rem;color:#e0a461;animation:rise .8s var(--ease) .15s both}
+@keyframes curtain{to{transform:translateY(-100%);visibility:hidden}}
+.js .enter{animation-delay:calc(var(--d) + 1.5s)}
+
+/* hero: oversized and centred */
+.hero-inner{max-width:none;text-align:center;padding-inline:clamp(1rem,3vw,3rem)}
+.hero-kicker{justify-content:center}
+.hero-title{font-size:clamp(3.6rem,12vw,13rem);line-height:.86}
+.hero-ar{margin:-1rem 0 1.5rem}
+.hero-row{justify-content:center;flex-direction:column;align-items:center;gap:1.5rem}
+.hero-hours{text-align:center}.hero-hours div{align-items:center}
+.hero>.absolute:first-child{will-change:transform}
+
+/* type */
+h2.font-headline{font-size:clamp(3rem,8.5vw,7.5rem)!important;line-height:.92!important}
+h2.font-headline,.spaces h3{font-style:normal}
+#reservation h2,#newsletter h2,#contact h2{font-size:clamp(2.6rem,5.5vw,4.6rem)!important}
+
+/* marquee: huge outlined */
+.marquee{padding:2rem 0}
+.marquee span{font-size:clamp(3rem,8vw,7rem);font-style:normal;color:transparent;-webkit-text-stroke:1px #e0a461}
+.marquee span:nth-of-type(even){color:#f4ede4;-webkit-text-stroke:0;font-style:italic}
+.marquee [lang=ar]{font-size:clamp(3rem,7vw,6rem);color:#e0a461;-webkit-text-stroke:0}
+
+/* parallax band with word-by-word light-up */
+.band{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-inline:1.25rem!important;color:#fff}
+.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;background:rgb(8 6 5/.66);z-index:-1}
+.band p[data-words]{font-family:"Instrument Serif",serif;font-size:clamp(2.4rem,6vw,5.5rem);line-height:1.05;max-width:18ch;text-wrap:balance}
+.band .w{opacity:.16;transition:opacity .35s}.band .w.on{opacity:1}
+.band .ar-line{color:#e0a461;font-size:2rem;margin-top:2rem}
+
+/* images wipe open */
+.js .reveal-img{clip-path:inset(18% 12% 18% 12% round 1.75rem);transition:clip-path 1.2s var(--ease)}
+.js .reveal-img.is-in{clip-path:inset(0 0 0 0 round 0)}
+#about .aspect-\[4\/3\]:first-child{border-radius:999px 999px 1.75rem 1.75rem}
+#chef .aspect-\[3\/4\]{border-radius:999px 999px 1.75rem 1.75rem}
+
+/* dining spaces: pinned sideways gallery */
+#experiences.pin{max-width:none;padding:0!important;height:var(--pin-h)}
+.pin .pin-view{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:5rem}
+.pin .pin-view>div:first-child{margin-bottom:2rem}
+.pin h2.font-headline{font-size:clamp(2.6rem,5vw,4.5rem)!important}
+.pin .spaces{display:flex;width:max-content;gap:1.5rem;padding-inline:6vw;will-change:transform}
+.pin .spaces>article{width:min(46vw,40rem);height:min(56vh,32rem);flex:none}
+.pin .spaces>article:nth-child(even){height:min(48vh,28rem);align-self:flex-end}
+.pin .spaces .reveal-up{opacity:1;translate:none}
+.spaces h3{font-size:clamp(2.2rem,3.5vw,3.4rem)}
+
+/* offers as large editorial rows */
+#offers .grid{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--t-border)}
+#offers article{background:none;border:0;border-bottom:1px solid var(--t-border);border-radius:0!important;box-shadow:none!important;padding:2.5rem 0;flex-direction:row;flex-wrap:wrap;align-items:center;transition:padding .5s var(--ease)}
+#offers article>div:first-child{flex:1 1 26rem}#offers article>div:last-child{border:0;gap:2.5rem;padding:0}
+#offers h3{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1}
+@media(hover:hover){#offers article:hover{transform:none;padding-inline:1.5rem}#offers article:hover h3{color:var(--t-primary);font-style:italic}}
+
+.cursor{position:fixed;left:0;top:0;z-index:65;width:6rem;height:6rem;margin:-3rem 0 0 -3rem;border-radius:50%;display:grid;place-items:center;background:var(--t-primary);color:var(--t-on-primary);font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;pointer-events:none;scale:0;transition:scale .35s var(--ease)}
+.cursor.on{scale:1}
+
+@media(max-width:639px){.hero-inner{padding-top:10rem}.hero-kicker{letter-spacing:.14em}.hero-video-btn{top:5.75rem}}
+@media(prefers-reduced-motion:reduce){.intro,.cursor,.progress{display:none}.js .enter{animation:none}.band .w{opacity:1}.js .reveal-img{clip-path:none;transition:none}}
+</style>
 </head>
 <body class="t-bg font-body antialiased selection:bg-light-primary selection:text-light-on-primary overflow-x-hidden">
 
   <!-- SCENE 1: PREMIUM NAVIGATION -->
+  <div class="intro" aria-hidden="true"><span>Skyfood</span><bdi lang="ar">سكاي فود</bdi></div>
+  <div class="cursor" aria-hidden="true">View</div>
+
   <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-surface-enter ease-surface-enter">
     <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Brand Logo -->
@@ -276,7 +339,7 @@ footer{overflow:hidden}
         <!-- Theme Switcher Button -->
         <button id="theme-toggle-btn" type="button" aria-expanded="false" aria-controls="theme-popover" aria-label="Switch website color theme" class="inline-flex items-center gap-2 rounded-full glass-card px-3.5 py-2 text-light-on-primary transition duration-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
-          <span id="active-theme-label" class="hidden sm:inline font-body text-label-md" data-design-text-token="label-md">Warm Earth</span>
+          <span id="active-theme-label" class="hidden sm:inline font-body text-label-md" data-design-text-token="label-md">Noir</span>
         </button>
 
         <!-- Primary Reservation CTA -->
@@ -319,6 +382,7 @@ footer{overflow:hidden}
   </header>
 
   <main>
+    <div class="progress" aria-hidden="true"></div>
     <!-- SCENE 2: CINEMATIC HERO SECTION -->
     <section id="hero" class="hero t-dark-section">
       <div class="absolute inset-0 overflow-hidden">
@@ -349,10 +413,10 @@ footer{overflow:hidden}
         <!-- Overlapping Editorial Image Cards -->
         <div class="lg:col-span-6 relative reveal-up">
           <div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" alt="Open wood-fired hearth in Skyfood kitchen" class="w-full h-full object-cover">
+            <img src="images/hearth.jpg" alt="Open wood-fired hearth in Skyfood kitchen" class="w-full h-full object-cover">
           </div>
           <div class="hidden sm:block absolute -bottom-8 -right-6 w-56 rounded-2xl overflow-hidden shadow-2xl border-4 border-light-surface aspect-[4/3]">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8" alt="Artisanal burrata with roasted figs" class="w-full h-full object-cover">
+            <img src="images/salad.jpg" alt="Artisanal burrata with roasted figs" class="w-full h-full object-cover">
           </div>
         </div>
 
@@ -389,81 +453,10 @@ footer{overflow:hidden}
       </div>
     </section>
 
-    <!-- SCENE 4: SIGNATURE DISHES -->
-    <section id="signatures" class="py-16 md:py-24 t-surface-alt">
-      <div class="max-w-7xl mx-auto px-5 md:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
-          <div class="max-w-xl">
-            <span class="eyebrow t-primary-text" data-design-text-token="label-md">Curated Signatures</span>
-            <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2" data-design-text-token="display-md">
-              Plates That Define Our Kitchen
-            </h2>
-<p class="ar-line"><bdi lang="ar">أطباقنا المميّزة</bdi></p>
-          </div>
-          <a href="#menu" class="inline-flex items-center gap-2 rounded-full t-primary-bg px-6 py-3 self-start md:self-auto shadow-sm transition duration-state-change active:scale-95">
-            <span class="font-body text-label-lg" data-design-text-token="label-lg">View Full Menu</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-          </a>
-        </div>
-
-        <div class="bento">
-          <!-- Dish 1 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
-            <div class="relative aspect-[4/3] overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ" alt="Wood-Fired Mediterranean Sea Bass" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
-              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Chef&#39;s Special</span>
-              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 165</span>
-            </div>
-            <div class="p-6 flex flex-col gap-2 flex-1">
-              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Seafood</span>
-              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Wood-Fired Sea Bass</h3>
-              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Wild branzino roasted over olive wood with saffron fennel pollen, charred lemon, and herb oil.</p>
-            </div>
-          </article>
-
-          <!-- Dish 2 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
-            <div class="relative aspect-[4/3] overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx4wWSjjuCxexGpVVrDEPezGkj6f68sd4dwxZK2n0S2S6expDnpHtyNzF7c1GyA8jnC_Jzonu17dhQjI1PhgSCdiXc0TtRKMWPURw4QlTLrG2ocGck4oq68wXlHdhYnVZDfWDZVHyMuF8UVsDla-LQYLITDhNNj3XCbfw4oKXHQ7r44zKFi7Y3ULmDV3iBc--3oIxEsJ1BLwX8AWYM--ro_5bEu_amI114c75q0ngBtYIKJe3hbrca9gqnDA" alt="Black Truffle Wagyu Tartare" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
-              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Popular</span>
-              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 125</span>
-            </div>
-            <div class="p-6 flex flex-col gap-2 flex-1">
-              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Starter</span>
-              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Truffle Wagyu Tartare</h3>
-              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Hand-cut A5 wagyu, shaved Périgord black truffle, cured farm yolk, and grilled sourdough crisps.</p>
-            </div>
-          </article>
-
-          <!-- Dish 3 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
-            <div class="relative aspect-[4/3] overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoWh_896DU7Om9R1uhIWDZWdVJ_o0Leo13bv44glX2RQyQgo2hOT90TmSChasnaJGZM2tg4rwlgsMj2sS8df7CjS0QNLe7CV78_zy9S086BwPhTcwBPxyxlwszJ37b24OPd-5RtZmc-fgGNFNDHxJPESk9P0fQ7A8AuQOzIt5ddDNv4iCnNTm4BUcweySo0BX1FB_B1QvqaicIbBRfCBo-r8zqz9f6RESmxCOnyUQ9WlN1JWXXahs8lHrC3cn7" alt="Saffron Scallop Risotto" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
-              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Popular</span>
-              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 155</span>
-            </div>
-            <div class="p-6 flex flex-col gap-2 flex-1">
-              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Main Course</span>
-              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Saffron Scallop Risotto</h3>
-              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Aged Acquerello carnaroli rice, seared Hokkaido scallops, and 24-month Parmigiano foam.</p>
-            </div>
-          </article>
-
-          <!-- Dish 4 -->
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
-            <div class="relative aspect-[4/3] overflow-hidden">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1WoWDFzienpW9HAjs2wTWn4Y8Xz1GDjuxEN_7VgeW_X5XhaTPr_LiA71SSxxVgl2w91eEdrz9NXgGeFJm-8L4FDHnoJ0iHEMo6Vudz3ji7p4o8a1cKK3bOi6vvY3eg0UWCvzTFGorYKhCJIPkNLkY3aew2kMexJuT-Vgk6cygc9qsxosuzYnQ2aozBTIPML48jQtifHi1kLYMcHM2nc4WYae4gLDCgjuEuqCUfeXFTRfXYjS7bUKcrW93VMVH" alt="Caramelized Fig Mille-Feuille" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
-              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Seasonal</span>
-              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 75</span>
-            </div>
-            <div class="p-6 flex flex-col gap-2 flex-1">
-              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Dessert</span>
-              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Fig Mille-Feuille</h3>
-              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Crisp caramelized puff pastry, Bronte pistachio crémeux, and honey-roasted black mission figs.</p>
-            </div>
-          </article>
-        </div>
-      </div>
+    <section id="band" class="band" aria-label="Our promise">
+      <img src="images/embers.jpg" alt="" data-parallax>
+      <p data-words>Food tastes of the fire it meets, the hands that shape it and the table it is shared on.</p>
+      <p class="ar-line"><bdi lang="ar">بالنار والكرم نجتمع</bdi></p>
     </section>
 
     <!-- SCENE 5: INTERACTIVE FOOD MENU -->
@@ -522,7 +515,7 @@ footer{overflow:hidden}
       <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-7 reveal-up">
           <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[16/9]">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRh89v6ngjZ8kf7hBz4TWUdsJNdQnJvIa11_vdGDyTiLRGSYTfxnVu_z4qMapS2ytPOTvusBpbF5IarmAZG0fR0eOT3T6pSjwmCj09T6Cbc90I_DufyM1ZrZLAol2x_CFmubFA5JU_53w6Ag_7b2l0uPtbtkyVPvPdqZsQgcJ8ESx4bB_-vb8BGiFZ4pVO5tWyBV9hUuFA8eRWx_6ImdOjIVGMGZhC34MPOFi0hnWKtLjCndvaRfNB9Wp9" alt="Dry-Aged Crown of Duck with Blackberry Jus" class="w-full h-full object-cover">
+            <img src="images/roast.jpg" alt="Dry-Aged Crown of Duck with Blackberry Jus" class="w-full h-full object-cover">
             <div class="absolute top-4 left-4 rounded-full glass-badge px-4 py-1.5 text-light-on-primary">
               <span class="font-body text-label-md uppercase tracking-widest" data-design-text-token="label-md">Limited Evening Release</span>
             </div>
@@ -561,7 +554,7 @@ footer{overflow:hidden}
 
       <div class="spaces">
         <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md reveal-up">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwUn3bZsYW0i-xCnpU-eSwSqkNExvNsTKGbERoqmg7ZaMAYKXTMAo8zLHXh4RCald1k2YANv-Wmc2RFe7ITUdfFS5hW25iTvA8pdFLRnIrnjIQEzQ1FLK5ffetNgchPJuHPNWvHfjv1SxAJ43BcAvzse0shknnJAReUcuBGR7RuGRDQeHwvWKg3MzY4o4-SqVw0G8OpA-ziac8zatWbTMQHmcQ1npP5cqbSWr6ZD_63FzPWI3_AQklwc4" alt="Fine Dining Main Room" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <img src="images/dining-room.jpg" alt="Fine Dining Main Room" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
           <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
             <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Fine Dining</h3>
@@ -570,7 +563,7 @@ footer{overflow:hidden}
         </article>
 
         <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md reveal-up">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXAya5uieST1saLCbjqNaeo1egU3_c2IDqly5mwhef2211QWZxdqt4mvbq7UXyyFfB4mZfvbmytjDhk3dcxq4R-cRKD0cTeQXOan6ifusKLonAIef9oa3REZQyGiG4UioIFxvHFvKOQ3l1vU_EOtXTEYNSVIpv8_RNJn4jUTHEt-P5UlQ5wH8fpSC5Wew6CrlJBpcY6HcMncodumEEugUo8A6EM3olToewUE8ndXmrM9eXe279Dl6THtz3kzM" alt="Outdoor Olive Courtyard" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <img src="images/courtyard.jpg" alt="Outdoor Olive Courtyard" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
           <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
             <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Outdoor Seating</h3>
@@ -579,7 +572,7 @@ footer{overflow:hidden}
         </article>
 
         <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md reveal-up">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVb7-PDKsAASkONEL0fTzZzJrSkIRPyG-F_ZCLXOF6nuSDRimIhsnR3zv5kqDSxnFHIei-T5YuGXwKq60ASFn5sAUJ-xCzHFCE9nCwELXyJIciRj4C_wkt-WuZ1cMS13-P_oFgb5cEvbz5qCtwltQEOJPqGjoeibR-omupiLagkswT5aSwEj7A8pXvgNm951ILniysVaEBeq_74HL7SP8G3i3LrkjrKG3FcTKZvb8QcVqbcsnMfWG_a6V-Jw" alt="Private Majlis Dining" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <img src="images/majlis.jpg" alt="Private Majlis Dining" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
           <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
             <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Private Majlis · <bdi lang="ar">مجلس</bdi></h3>
@@ -588,7 +581,7 @@ footer{overflow:hidden}
         </article>
 
         <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md sm:col-span-1 lg:col-span-1 reveal-up">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8" alt="Family Dining Sunday Feast" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <img src="images/family-table.jpg" alt="Family Dining Sunday Feast" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
           <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
             <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Family Dining</h3>
@@ -597,7 +590,7 @@ footer{overflow:hidden}
         </article>
 
         <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-auto lg:col-span-2 shadow-md reveal-up">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA" alt="Special Celebrations and Coffee Lounge" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <img src="images/celebration.jpg" alt="Special Celebrations and Coffee Lounge" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
           <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
           <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
             <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Special Celebrations</h3>
@@ -629,7 +622,7 @@ footer{overflow:hidden}
 
         <div id="masonry-gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           <button type="button" data-category="interiors" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Main Dining Room — Warm Candlelight &amp; Terracotta Plaster">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwUn3bZsYW0i-xCnpU-eSwSqkNExvNsTKGbERoqmg7ZaMAYKXTMAo8zLHXh4RCald1k2YANv-Wmc2RFe7ITUdfFS5hW25iTvA8pdFLRnIrnjIQEzQ1FLK5ffetNgchPJuHPNWvHfjv1SxAJ43BcAvzse0shknnJAReUcuBGR7RuGRDQeHwvWKg3MzY4o4-SqVw0G8OpA-ziac8zatWbTMQHmcQ1npP5cqbSWr6ZD_63FzPWI3_AQklwc4" alt="Main dining room interior" class="w-full aspect-[16/10] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/salon.jpg" alt="Main dining room interior" class="w-full aspect-[16/10] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -640,7 +633,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Pomegranate Rosemary Cooler at the Marble Counter">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA" alt="Pomegranate rosemary cooler" class="w-full aspect-[3/4] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/cooler.jpg" alt="Pomegranate rosemary cooler" class="w-full aspect-[3/4] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -651,7 +644,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Wood-Fired Mediterranean Sea Bass with Saffron Fennel">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ" alt="Wood-fired sea bass" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/seafood.jpg" alt="Wood-fired sea bass" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -662,7 +655,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="chef" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Executive Chef Julian Mercer — Precision Evening Plating">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1w67ZDwPrvPVcPUbF4lHbLzRppn2VWVNmLsQUaWIEyTG3IjwhYl6OVvFtM9XCR0IketV6xVPXsjR8GnDfLPsGWWzP7vmxVnEhtOXl7TpL0KI2X6CbxMdyaUEKvGFLY6j6PaYiSRprCtHIZZe3BDjV9ehf6UJpCxYpOrpYBjstLDTJgUPwtbSwHD62FcQxNuNtAZPdIEGzE2CSpe8o-4kn5d2PQcXjrwy22P44BmAQbqqeb-CG-A" alt="Executive Chef Julian Mercer plating" class="w-full aspect-[3/4] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/plating.jpg" alt="Executive Chef Julian Mercer plating" class="w-full aspect-[3/4] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -673,7 +666,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="experiences" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="The Majlis — Private Celebrations for up to 18 Guests">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVb7-PDKsAASkONEL0fTzZzJrSkIRPyG-F_ZCLXOF6nuSDRimIhsnR3zv5kqDSxnFHIei-T5YuGXwKq60ASFn5sAUJ-xCzHFCE9nCwELXyJIciRj4C_wkt-WuZ1cMS13-P_oFgb5cEvbz5qCtwltQEOJPqGjoeibR-omupiLagkswT5aSwEj7A8pXvgNm951ILniysVaEBeq_74HL7SP8G3i3LrkjrKG3FcTKZvb8QcVqbcsnMfWG_a6V-Jw" alt="Private majlis dining room" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/tea.jpg" alt="Private majlis dining room" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -684,7 +677,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Hand-Cut Wagyu Tartare with Black Truffle">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx4wWSjjuCxexGpVVrDEPezGkj6f68sd4dwxZK2n0S2S6expDnpHtyNzF7c1GyA8jnC_Jzonu17dhQjI1PhgSCdiXc0TtRKMWPURw4QlTLrG2ocGck4oq68wXlHdhYnVZDfWDZVHyMuF8UVsDla-LQYLITDhNNj3XCbfw4oKXHQ7r44zKFi7Y3ULmDV3iBc--3oIxEsJ1BLwX8AWYM--ro_5bEu_amI114c75q0ngBtYIKJe3hbrca9gqnDA" alt="Wagyu tartare" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/steak.jpg" alt="Wagyu tartare" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -695,7 +688,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="experiences" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Twilight Olive Courtyard Terrace">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXAya5uieST1saLCbjqNaeo1egU3_c2IDqly5mwhef2211QWZxdqt4mvbq7UXyyFfB4mZfvbmytjDhk3dcxq4R-cRKD0cTeQXOan6ifusKLonAIef9oa3REZQyGiG4UioIFxvHFvKOQ3l1vU_EOtXTEYNSVIpv8_RNJn4jUTHEt-P5UlQ5wH8fpSC5Wew6CrlJBpcY6HcMncodumEEugUo8A6EM3olToewUE8ndXmrM9eXe279Dl6THtz3kzM" alt="Outdoor courtyard terrace" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/terrace.jpg" alt="Outdoor courtyard terrace" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -706,7 +699,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="chef" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Seasoned Olive-Wood Hearth &amp; Copper Cookware">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" alt="Wood-fired hearth kitchen" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/fire.jpg" alt="Wood-fired hearth kitchen" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -717,7 +710,7 @@ footer{overflow:hidden}
           </button>
 
           <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Caramelized Fig Mille-Feuille with Bronte Pistachio">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1WoWDFzienpW9HAjs2wTWn4Y8Xz1GDjuxEN_7VgeW_X5XhaTPr_LiA71SSxxVgl2w91eEdrz9NXgGeFJm-8L4FDHnoJ0iHEMo6Vudz3ji7p4o8a1cKK3bOi6vvY3eg0UWCvzTFGorYKhCJIPkNLkY3aew2kMexJuT-Vgk6cygc9qsxosuzYnQ2aozBTIPML48jQtifHi1kLYMcHM2nc4WYae4gLDCgjuEuqCUfeXFTRfXYjS7bUKcrW93VMVH" alt="Fig mille-feuille dessert" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <img src="images/tart.jpg" alt="Fig mille-feuille dessert" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
               <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
               <div>
@@ -733,8 +726,8 @@ footer{overflow:hidden}
     <!-- SCENE 9: CINEMATIC VIDEO EXPERIENCE -->
     <section id="video-experience" class="relative py-24 md:py-36 overflow-hidden t-dark-section">
       <!-- Fallback Poster & Ambient Motion Layer -->
-      <img id="video-poster-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" alt="Hearth kitchen preparation at Skyfood" class="absolute inset-0 w-full h-full object-cover opacity-55 transition-transform duration-image-zoom">
-      <video id="ambient-kitchen-video" class="hidden absolute inset-0 w-full h-full object-cover opacity-60" poster="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" playsinline muted loop></video>
+      <img id="video-poster-img" src="images/grill.jpg" alt="Hearth kitchen preparation at Skyfood" class="absolute inset-0 w-full h-full object-cover opacity-55 transition-transform duration-image-zoom">
+      <video id="ambient-kitchen-video" class="hidden absolute inset-0 w-full h-full object-cover opacity-60" poster="images/grill.jpg" playsinline muted loop></video>
       <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/60"></div>
 
       <div class="relative z-10 max-w-4xl mx-auto px-5 md:px-8 text-center flex flex-col items-center gap-6">
@@ -774,7 +767,7 @@ footer{overflow:hidden}
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-5 reveal-up">
           <div class="rounded-2xl overflow-hidden shadow-xl aspect-[3/4]">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1w67ZDwPrvPVcPUbF4lHbLzRppn2VWVNmLsQUaWIEyTG3IjwhYl6OVvFtM9XCR0IketV6xVPXsjR8GnDfLPsGWWzP7vmxVnEhtOXl7TpL0KI2X6CbxMdyaUEKvGFLY6j6PaYiSRprCtHIZZe3BDjV9ehf6UJpCxYpOrpYBjstLDTJgUPwtbSwHD62FcQxNuNtAZPdIEGzE2CSpe8o-4kn5d2PQcXjrwy22P44BmAQbqqeb-CG-A" alt="Executive Chef Julian Mercer plating in the kitchen" class="w-full h-full object-cover">
+            <img src="images/chef.jpg" alt="Executive Chef Julian Mercer plating in the kitchen" class="w-full h-full object-cover">
           </div>
         </div>
         <div class="lg:col-span-7 flex flex-col gap-5 reveal-up">
@@ -872,7 +865,7 @@ footer{overflow:hidden}
         </div>
         <div class="lg:col-span-6 reveal-up">
           <div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVb7-PDKsAASkONEL0fTzZzJrSkIRPyG-F_ZCLXOF6nuSDRimIhsnR3zv5kqDSxnFHIei-T5YuGXwKq60ASFn5sAUJ-xCzHFCE9nCwELXyJIciRj4C_wkt-WuZ1cMS13-P_oFgb5cEvbz5qCtwltQEOJPqGjoeibR-omupiLagkswT5aSwEj7A8pXvgNm951ILniysVaEBeq_74HL7SP8G3i3LrkjrKG3FcTKZvb8QcVqbcsnMfWG_a6V-Jw" alt="Private majlis event space" class="w-full h-full object-cover">
+            <img src="images/feast.jpg" alt="Private majlis event space" class="w-full h-full object-cover">
           </div>
         </div>
       </div>
@@ -1127,6 +1120,7 @@ footer{overflow:hidden}
     (function () {
       // 1. ALL 10 SELECTABLE THEMES
       const THEMES = [
+        { id: 'noir', name: 'Noir', primary: '#E0A461', hover: '#EDB877', onPrimary: '#160F08', accent: '#A9B98F', onAccent: '#11150C', bg: '#0D0A08', surface: '#17120F', surfaceAlt: '#120E0B', text: '#F4EDE4', muted: '#B3A698', border: '#2F2721', darkBg: '#080605' },
         { id: 'warm-earth', name: 'Warm Earth', primary: '#98391D', hover: '#B85032', onPrimary: '#FFFFFF', accent: '#4B6348', onAccent: '#FFFFFF', bg: '#FFF8F6', surface: '#FFFFFF', surfaceAlt: '#FEE9E4', text: '#241916', muted: '#57423D', border: '#DDC0B9', darkBg: '#1B110E' },
         { id: 'luxury', name: 'Luxury', primary: '#6B1D2F', hover: '#82263C', onPrimary: '#FFFFFF', accent: '#D8BC8E', onAccent: '#2A1810', bg: '#FAF7F4', surface: '#FFFFFF', surfaceAlt: '#F3ECE5', text: '#24161A', muted: '#5C474D', border: '#DFD2C8', darkBg: '#1B0D11' },
         { id: 'modern-corporate', name: 'Modern Corp', primary: '#1B365D', hover: '#26497A', onPrimary: '#FFFFFF', accent: '#D96B27', onAccent: '#FFFFFF', bg: '#F7F9FC', surface: '#FFFFFF', surfaceAlt: '#EBF0F7', text: '#111827', muted: '#4B5563', border: '#D1DAE6', darkBg: '#0F1A2B' },
@@ -1158,7 +1152,7 @@ footer{overflow:hidden}
         const label = document.getElementById('active-theme-label');
         if (label) label.textContent = t.name;
 
-        try { localStorage.setItem('skyfood_theme', t.id); } catch (e) {}
+        try { localStorage.setItem('skyfood_look', t.id); } catch (e) {}
       }
 
       // Render Theme Switcher Grid
@@ -1178,8 +1172,8 @@ footer{overflow:hidden}
       }
 
       // Restore saved theme
-      let savedTheme = 'warm-earth';
-      try { savedTheme = localStorage.getItem('skyfood_theme') || 'warm-earth'; } catch (e) {}
+      let savedTheme = 'noir';
+      try { savedTheme = localStorage.getItem('skyfood_look') || 'noir'; } catch (e) {}
       applyTheme(savedTheme);
 
       // Theme Popover Toggle
@@ -1253,36 +1247,36 @@ footer{overflow:hidden}
       const MENU_DATA = {
         starters: [
           { name: 'Hummus Beiruti', ar: 'حمص بيروتي', price: 'QAR 38', desc: 'Stone-ground chickpeas, tahini, parsley, garlic and olive oil, with warm bread.', img: '', veg: true, spicy: false, gf: false },
-          { name: 'Roasted Fig & Burrata', ar: 'بوراتا بالتين المشوي', price: 'QAR 85', desc: 'Creamy Pugliese burrata, charred mission figs, toasted pistachios, wildflower honey.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8', veg: true, spicy: false, gf: true },
-          { name: 'Truffle Wagyu Tartare', ar: 'تارتار واغيو بالكمأة', price: 'QAR 125', desc: 'Hand-cut A5 wagyu, shaved black truffle, cured yolk, grilled sourdough.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAx4wWSjjuCxexGpVVrDEPezGkj6f68sd4dwxZK2n0S2S6expDnpHtyNzF7c1GyA8jnC_Jzonu17dhQjI1PhgSCdiXc0TtRKMWPURw4QlTLrG2ocGck4oq68wXlHdhYnVZDfWDZVHyMuF8UVsDla-LQYLITDhNNj3XCbfw4oKXHQ7r44zKFi7Y3ULmDV3iBc--3oIxEsJ1BLwX8AWYM--ro_5bEu_amI114c75q0ngBtYIKJe3hbrca9gqnDA', veg: false, spicy: false, gf: false },
-          { name: 'Charred Octopus Carpaccio', ar: 'كارباتشيو الأخطبوط المشوي', price: 'QAR 95', desc: 'Wood-grilled Spanish octopus, Calabrian chili oil, preserved lemon.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ', veg: false, spicy: true, gf: true },
-          { name: 'Hearth-Baked Focaccia', ar: 'فوكاتشا من الفرن', price: 'QAR 50', desc: '48-hour fermented rosemary focaccia, whipped ricotta, flaky sea salt.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA', veg: true, spicy: false, gf: false }
+          { name: 'Roasted Fig & Burrata', ar: 'بوراتا بالتين المشوي', price: 'QAR 85', desc: 'Creamy Pugliese burrata, charred mission figs, toasted pistachios, wildflower honey.', img: '', veg: true, spicy: false, gf: true },
+          { name: 'Truffle Wagyu Tartare', ar: 'تارتار واغيو بالكمأة', price: 'QAR 125', desc: 'Hand-cut A5 wagyu, shaved black truffle, cured yolk, grilled sourdough.', img: '', veg: false, spicy: false, gf: false },
+          { name: 'Charred Octopus Carpaccio', ar: 'كارباتشيو الأخطبوط المشوي', price: 'QAR 95', desc: 'Wood-grilled Spanish octopus, Calabrian chili oil, preserved lemon.', img: '', veg: false, spicy: true, gf: true },
+          { name: 'Hearth-Baked Focaccia', ar: 'فوكاتشا من الفرن', price: 'QAR 50', desc: '48-hour fermented rosemary focaccia, whipped ricotta, flaky sea salt.', img: '', veg: true, spicy: false, gf: false }
         ],
         mains: [
           { name: 'Chicken Machboos', ar: 'مجبوس دجاج', price: 'QAR 95', desc: 'Spiced Gulf rice with slow-cooked chicken, dried lime and daqoos sauce.', img: '', veg: false, spicy: false, gf: true },
-          { name: '14-Day Dry-Aged Duck', ar: 'بط معتّق ١٤ يوماً', price: 'QAR 235', desc: 'Roasted over olive wood, blackberry reduction, smoked parsnip purée.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCRh89v6ngjZ8kf7hBz4TWUdsJNdQnJvIa11_vdGDyTiLRGSYTfxnVu_z4qMapS2ytPOTvusBpbF5IarmAZG0fR0eOT3T6pSjwmCj09T6Cbc90I_DufyM1ZrZLAol2x_CFmubFA5JU_53w6Ag_7b2l0uPtbtkyVPvPdqZsQgcJ8ESx4bB_-vb8BGiFZ4pVO5tWyBV9hUuFA8eRWx_6ImdOjIVGMGZhC34MPOFi0hnWKtLjCndvaRfNB9Wp9', veg: false, spicy: false, gf: true },
-          { name: 'Saffron Scallop Risotto', ar: 'ريزوتو الإسقلوب بالزعفران', price: 'QAR 155', desc: 'Acquerello carnaroli rice, seared Hokkaido scallops, aged Parmigiano.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoWh_896DU7Om9R1uhIWDZWdVJ_o0Leo13bv44glX2RQyQgo2hOT90TmSChasnaJGZM2tg4rwlgsMj2sS8df7CjS0QNLe7CV78_zy9S086BwPhTcwBPxyxlwszJ37b24OPd-5RtZmc-fgGNFNDHxJPESk9P0fQ7A8AuQOzIt5ddDNv4iCnNTm4BUcweySo0BX1FB_B1QvqaicIbBRfCBo-r8zqz9f6RESmxCOnyUQ9WlN1JWXXahs8lHrC3cn7', veg: false, spicy: false, gf: true },
-          { name: 'Braised Lamb Shank', ar: 'موزة لحم مطهوة ببطء', price: 'QAR 175', desc: 'Slow-cooked with Tuscan rosemary, spiced harissa jus, creamy polenta.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA', veg: false, spicy: true, gf: true }
+          { name: '14-Day Dry-Aged Duck', ar: 'بط معتّق ١٤ يوماً', price: 'QAR 235', desc: 'Roasted over olive wood, blackberry reduction, smoked parsnip purée.', img: '', veg: false, spicy: false, gf: true },
+          { name: 'Saffron Scallop Risotto', ar: 'ريزوتو الإسقلوب بالزعفران', price: 'QAR 155', desc: 'Acquerello carnaroli rice, seared Hokkaido scallops, aged Parmigiano.', img: '', veg: false, spicy: false, gf: true },
+          { name: 'Braised Lamb Shank', ar: 'موزة لحم مطهوة ببطء', price: 'QAR 175', desc: 'Slow-cooked with Tuscan rosemary, spiced harissa jus, creamy polenta.', img: '', veg: false, spicy: true, gf: true }
         ],
         seafood: [
-          { name: 'Wood-Fired Sea Bass', ar: 'قاروص على الحطب', price: 'QAR 165', desc: 'Wild Mediterranean branzino, saffron fennel pollen, charred lemon.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ', veg: false, spicy: false, gf: true },
-          { name: 'Saffron Scallop Risotto', ar: 'ريزوتو الإسقلوب بالزعفران', price: 'QAR 155', desc: 'Hokkaido scallops seared crisp over golden saffron carnaroli.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoWh_896DU7Om9R1uhIWDZWdVJ_o0Leo13bv44glX2RQyQgo2hOT90TmSChasnaJGZM2tg4rwlgsMj2sS8df7CjS0QNLe7CV78_zy9S086BwPhTcwBPxyxlwszJ37b24OPd-5RtZmc-fgGNFNDHxJPESk9P0fQ7A8AuQOzIt5ddDNv4iCnNTm4BUcweySo0BX1FB_B1QvqaicIbBRfCBo-r8zqz9f6RESmxCOnyUQ9WlN1JWXXahs8lHrC3cn7', veg: false, spicy: false, gf: true },
-          { name: 'Calabrian Chili Prawns', ar: 'روبيان بالفلفل الحار', price: 'QAR 140', desc: 'Wild Baja prawns blistered in hearth embers with garlic confit.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ', veg: false, spicy: true, gf: true }
+          { name: 'Wood-Fired Sea Bass', ar: 'قاروص على الحطب', price: 'QAR 165', desc: 'Wild Mediterranean branzino, saffron fennel pollen, charred lemon.', img: '', veg: false, spicy: false, gf: true },
+          { name: 'Saffron Scallop Risotto', ar: 'ريزوتو الإسقلوب بالزعفران', price: 'QAR 155', desc: 'Hokkaido scallops seared crisp over golden saffron carnaroli.', img: '', veg: false, spicy: false, gf: true },
+          { name: 'Calabrian Chili Prawns', ar: 'روبيان بالفلفل الحار', price: 'QAR 140', desc: 'Wild Baja prawns blistered in hearth embers with garlic confit.', img: '', veg: false, spicy: true, gf: true }
         ],
         vegetarian: [
-          { name: 'Roasted Fig & Burrata', ar: 'بوراتا بالتين المشوي', price: 'QAR 85', desc: 'Pugliese burrata, caramelized black mission figs, aged balsamic.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8', veg: true, spicy: false, gf: true },
-          { name: 'Charred Cauliflower Steak', ar: 'ستيك القرنبيط المشوي', price: 'QAR 115', desc: 'Tahini almond cream, spiced pomegranate molasses, crispy capers.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA', veg: true, spicy: true, gf: true }
+          { name: 'Roasted Fig & Burrata', ar: 'بوراتا بالتين المشوي', price: 'QAR 85', desc: 'Pugliese burrata, caramelized black mission figs, aged balsamic.', img: '', veg: true, spicy: false, gf: true },
+          { name: 'Charred Cauliflower Steak', ar: 'ستيك القرنبيط المشوي', price: 'QAR 115', desc: 'Tahini almond cream, spiced pomegranate molasses, crispy capers.', img: '', veg: true, spicy: true, gf: true }
         ],
         desserts: [
           { name: 'Umm Ali', ar: 'أم علي', price: 'QAR 45', desc: 'Warm pastry pudding with milk, pistachios, almonds and raisins.', img: '', veg: true, spicy: false, gf: false },
           { name: 'Luqaimat', ar: 'لقيمات', price: 'QAR 38', desc: 'Golden dumplings with date syrup and toasted sesame.', img: '', veg: true, spicy: false, gf: false },
-          { name: 'Fig Mille-Feuille', ar: 'ميل فوي التين', price: 'QAR 75', desc: 'Caramelized puff pastry, Bronte pistachio crémeux, edible gold leaf.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC1WoWDFzienpW9HAjs2wTWn4Y8Xz1GDjuxEN_7VgeW_X5XhaTPr_LiA71SSxxVgl2w91eEdrz9NXgGeFJm-8L4FDHnoJ0iHEMo6Vudz3ji7p4o8a1cKK3bOi6vvY3eg0UWCvzTFGorYKhCJIPkNLkY3aew2kMexJuT-Vgk6cygc9qsxosuzYnQ2aozBTIPML48jQtifHi1kLYMcHM2nc4WYae4gLDCgjuEuqCUfeXFTRfXYjS7bUKcrW93VMVH', veg: true, spicy: false, gf: false },
-          { name: 'Olive Oil Citrus Tart', ar: 'تارت الحمضيات بزيت الزيتون', price: 'QAR 65', desc: 'Meyer lemon curd, toasted pine nut crust, crème fraîche gelato.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8', veg: true, spicy: false, gf: true }
+          { name: 'Fig Mille-Feuille', ar: 'ميل فوي التين', price: 'QAR 75', desc: 'Caramelized puff pastry, Bronte pistachio crémeux, edible gold leaf.', img: '', veg: true, spicy: false, gf: false },
+          { name: 'Olive Oil Citrus Tart', ar: 'تارت الحمضيات بزيت الزيتون', price: 'QAR 65', desc: 'Meyer lemon curd, toasted pine nut crust, crème fraîche gelato.', img: '', veg: true, spicy: false, gf: true }
         ],
         beverages: [
           { name: 'Karak Chai', ar: 'شاي كرك', price: 'QAR 18', desc: 'Strong black tea simmered with milk and cardamom.', img: '', veg: true, spicy: false, gf: true },
-          { name: 'Pomegranate Rosemary Cooler', ar: 'عصير الرمان بإكليل الجبل', price: 'QAR 45', desc: 'Fresh pomegranate, smoked rosemary, lime and sparkling water.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA', veg: true, spicy: false, gf: true },
-          { name: 'Saffron Citrus Spritz', ar: 'مشروب الحمضيات بالزعفران', price: 'QAR 65', desc: 'Non-alcoholic blood orange botanicals, saffron syrup, sparkling mineral.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA', veg: true, spicy: false, gf: true }
+          { name: 'Pomegranate Rosemary Cooler', ar: 'عصير الرمان بإكليل الجبل', price: 'QAR 45', desc: 'Fresh pomegranate, smoked rosemary, lime and sparkling water.', img: '', veg: true, spicy: false, gf: true },
+          { name: 'Saffron Citrus Spritz', ar: 'مشروب الحمضيات بالزعفران', price: 'QAR 65', desc: 'Non-alcoholic blood orange botanicals, saffron syrup, sparkling mineral.', img: '', veg: true, spicy: false, gf: true }
         ]
       };
 
@@ -1586,5 +1580,67 @@ footer{overflow:hidden}
     })();
   </script>
 
+  <script id="motion">
+    (function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+      const clamp = v => Math.min(1, Math.max(0, v));
+
+      $$('[data-words]').forEach(p => p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' '));
+      const words = $$('.band .w');
+
+      // images wipe open as they arrive
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }), { threshold: .25 });
+      $$('#about img, #chef img, #events img, #chefs-special img').forEach(i => { i.classList.add('reveal-img'); io.observe(i); });
+
+      // pinned sideways gallery on wide screens
+      const sec = $('#experiences'), rail = $('#experiences .spaces');
+      const view = document.createElement('div');
+      view.className = 'pin-view';
+      view.append(...sec.children);
+      sec.append(view);
+      let travel = 0;
+      function measure() {
+        const pin = innerWidth >= 1024 && innerHeight >= 640;
+        sec.classList.toggle('pin', pin);
+        rail.style.transform = '';
+        travel = pin ? rail.scrollWidth - view.clientWidth : 0;
+        sec.style.setProperty('--pin-h', `${travel + innerHeight}px`);
+      }
+
+      const bar = $('.progress'), band = $('.band'), heroMedia = $('#hero > div'), marquee = $('.marquee');
+      let queued = false;
+      function frame() {
+        queued = false;
+        const y = scrollY, vh = innerHeight;
+        bar.style.transform = `scaleX(${y / (document.documentElement.scrollHeight - vh)})`;
+        if (y < vh * 1.2) heroMedia.style.transform = `translate3d(0, ${y * .35}px, 0)`;
+        const b = band.getBoundingClientRect();
+        if (b.bottom > 0 && b.top < vh) {
+          band.querySelector('img').style.transform = `translate3d(0, ${b.top * -.18}px, 0)`;
+          const lit = Math.round(clamp((vh * .75 - b.top) / (vh * .75)) * words.length);
+          words.forEach((w, i) => w.classList.toggle('on', i < lit));
+        }
+        if (travel) rail.style.transform = `translate3d(${-travel * clamp(-sec.getBoundingClientRect().top / travel)}px, 0, 0)`;
+        marquee.style.translate = '0';
+      }
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', () => { measure(); queue(); });
+      addEventListener('load', () => { measure(); queue(); });
+      measure(); frame();
+
+      // "View" cursor over gallery and spaces
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const cur = $('.cursor');
+        addEventListener('pointermove', e => {
+          cur.style.translate = `${e.clientX}px ${e.clientY}px`;
+          cur.classList.toggle('on', !!e.target.closest('.gallery-item'));
+        }, { passive: true });
+      }
+    })();
+  </script>
 
 </body></html>
