@@ -1,0 +1,1590 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skyfood — Wood-Fired Mediterranean Fine Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@300..800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    // Until real photos are available, draw a distinct "ember" artwork per image.
+    document.documentElement.classList.add('js');
+    document.addEventListener('error', function (e) {
+      var img = e.target;
+      if (img.tagName !== 'IMG' || img.dataset.fallback) return;
+      img.dataset.fallback = '1';
+      var h = 0, key = img.alt || img.src;
+      for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+      var tones = [['#d9733f','#5a1f14'],['#c9963f','#3d2410'],['#8a9a6b','#1f2a1c'],['#b8505a','#2e0f16'],['#d08a5c','#3a1c12']];
+      var t = tones[h % tones.length], x = 20 + h % 60, y = 15 + (h >> 4) % 55, r = 90 + (h >> 8) % 70;
+      var cx = x * 4, cy = y * 3 + 30;
+      var rings = [r, r * .74, r * .42].map(function (v) {
+        return '<circle cx="' + cx + '" cy="' + cy + '" r="' + v + '" fill="none" stroke="#fff" stroke-opacity=".09"/>';
+      }).join('');
+      img.src = 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">' +
+        '<defs><radialGradient id="g" cx="' + x + '%" cy="' + y + '%" r="85%"><stop stop-color="' + t[0] + '"/><stop offset=".55" stop-color="' + t[1] + '"/><stop offset="1" stop-color="#0f0a08"/></radialGradient>' +
+        '<filter id="n"><feTurbulence baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0"/></filter></defs>' +
+        '<rect width="400" height="300" fill="url(#g)"/>' + rings + '<rect width="400" height="300" filter="url(#n)"/></svg>');
+    }, true);
+  </script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* 10-Theme CSS Variable System (Defaults to Warm Earth: Terracotta & Sage) */
+    :root {
+      --t-primary: #98391D;
+      --t-primary-hover: #B85032;
+      --t-on-primary: #FFFFFF;
+      --t-accent: #4B6348;
+      --t-on-accent: #FFFFFF;
+      --t-bg: #FFF8F6;
+      --t-surface: #FFFFFF;
+      --t-surface-alt: #FEE9E4;
+      --t-text: #241916;
+      --t-text-muted: #57423D;
+      --t-border: #DDC0B9;
+      --t-dark-bg: #1B110E;
+      --t-dark-text: #F2DED9;
+    }
+
+    .t-bg { background-color: var(--t-bg); color: var(--t-text); }
+    .t-surface { background-color: var(--t-surface); color: var(--t-text); }
+    .t-surface-alt { background-color: var(--t-surface-alt); color: var(--t-text); }
+    .t-primary-bg { background-color: var(--t-primary); color: var(--t-on-primary); }
+    .t-primary-bg:hover { background-color: var(--t-primary-hover); }
+    .t-primary-text { color: var(--t-primary); }
+    .t-accent-bg { background-color: var(--t-accent); color: var(--t-on-accent); }
+    .t-accent-text { color: var(--t-accent); }
+    .t-text { color: var(--t-text); }
+    .t-text-muted { color: var(--t-text-muted); }
+    .t-border { border-color: var(--t-border); }
+    .t-dark-section { background-color: var(--t-dark-bg); color: var(--t-dark-text); }
+
+    /* Glassmorphism Utilities */
+    .glass-nav-scrolled {
+      background-color: rgba(255, 248, 246, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(221, 192, 185, 0.55);
+      box-shadow: 0 8px 32px rgba(27, 17, 14, 0.06);
+    }
+    .glass-card {
+      background-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .glass-badge {
+      background-color: rgba(27, 17, 14, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 650ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes heroSlowZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .hero-zoom {
+      animation: heroSlowZoom 18s ease-out forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-up { opacity: 1; transform: none; transition: none; }
+      .hero-zoom, .float-slow { animation: none; }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+  <style id="tailwind-built">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}input:where(:not([type])),input:where([type=date]),input:where([type=datetime-local]),input:where([type=email]),input:where([type=month]),input:where([type=number]),input:where([type=password]),input:where([type=search]),input:where([type=tel]),input:where([type=text]),input:where([type=time]),input:where([type=url]),input:where([type=week]),select,select:where([multiple]),textarea{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000}input:where(:not([type])):focus,input:where([type=date]):focus,input:where([type=datetime-local]):focus,input:where([type=email]):focus,input:where([type=month]):focus,input:where([type=number]):focus,input:where([type=password]):focus,input:where([type=search]):focus,input:where([type=tel]):focus,input:where([type=text]):focus,input:where([type=time]):focus,input:where([type=url]):focus,input:where([type=week]):focus,select:focus,select:where([multiple]):focus,textarea:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow);border-color:#2563eb}input::-moz-placeholder,textarea::-moz-placeholder{color:#6b7280;opacity:1}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-meridiem-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-year-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right .5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}select:where([multiple]),select:where([size]:not([size="1"])){background-image:none;background-position:0 0;background-repeat:unset;background-size:initial;padding-right:.75rem;-webkit-print-color-adjust:unset;print-color-adjust:unset}input:where([type=checkbox]),input:where([type=radio]){-webkit-appearance:none;-moz-appearance:none;appearance:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;-moz-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}input:where([type=checkbox]){border-radius:0}input:where([type=radio]){border-radius:100%}input:where([type=checkbox]):focus,input:where([type=radio]):focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}input:where([type=checkbox]):checked,input:where([type=radio]):checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}input:where([type=checkbox]):checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0'/%3E%3C/svg%3E")}@media (forced-colors:active) {input:where([type=checkbox]):checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}input:where([type=radio]):checked{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23fff' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3C/svg%3E")}@media (forced-colors:active) {input:where([type=radio]):checked{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}input:where([type=checkbox]):checked:focus,input:where([type=checkbox]):checked:hover,input:where([type=radio]):checked:focus,input:where([type=radio]):checked:hover{border-color:transparent;background-color:currentColor}input:where([type=checkbox]):indeterminate{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3E%3Cpath stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3E%3C/svg%3E");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:50%;background-repeat:no-repeat}@media (forced-colors:active) {input:where([type=checkbox]):indeterminate{-webkit-appearance:auto;-moz-appearance:auto;appearance:auto}}input:where([type=checkbox]):indeterminate:focus,input:where([type=checkbox]):indeterminate:hover{border-color:transparent;background-color:currentColor}input:where([type=file]){background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}input:where([type=file]):focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-bottom-8{bottom:-2rem}.-right-6{right:-1.5rem}.bottom-0{bottom:0}.bottom-3{bottom:.75rem}.left-0{left:0}.left-3{left:.75rem}.left-4{left:1rem}.right-0{right:0}.right-3{right:.75rem}.right-4{right:1rem}.right-5{right:1.25rem}.top-0{top:0}.top-1\/2{top:50%}.top-14{top:3.5rem}.top-3{top:.75rem}.top-4{top:1rem}.top-5{top:1.25rem}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.aspect-\[16\/9\]{aspect-ratio:16/9}.aspect-\[3\/4\]{aspect-ratio:3/4}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[76vh\]{max-height:76vh}.min-h-\[100px\]{min-height:100px}.min-h-\[320px\]{min-height:320px}.w-0{width:0}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-4{width:1rem}.w-56{width:14rem}.w-7{width:1.75rem}.w-72{width:18rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.columns-1{-moz-columns:1;column-count:1}.break-inside-avoid{-moz-column-break-inside:avoid;break-inside:avoid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.-space-x-1>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(-.25rem*var(--tw-space-x-reverse));margin-left:calc(-.25rem*(1 - var(--tw-space-x-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.text-balance{text-wrap:balance}.text-pretty{text-wrap:pretty}.rounded-2xl{border-radius:32px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:16px}.rounded-xl{border-radius:24px}.border{border-width:1px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-light-surface{--tw-border-opacity:1;border-color:rgb(255 248 246/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/40{border-color:hsla(0,0%,100%,.4)}.bg-black\/90{background-color:rgba(0,0,0,.9)}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.from-black\/75{--tw-gradient-from:rgba(0,0,0,.75) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-black\/80{--tw-gradient-from:rgba(0,0,0,.8) var(--tw-gradient-from-position);--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-black\/20{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.2) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-black\/25{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.25) var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-black\/45{--tw-gradient-to:transparent var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),rgba(0,0,0,.45) var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-black\/60{--tw-gradient-to:rgba(0,0,0,.6) var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-10{padding:2.5rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-2{padding-bottom:.5rem}.pb-6{padding-bottom:1.5rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-body{font-family:Manrope,system-ui,sans-serif}.font-headline{font-family:"Instrument Serif",serif}.text-body-lg{font-size:18px;line-height:28px;letter-spacing:0;font-weight:400}.text-body-md{font-size:15px;line-height:24px;letter-spacing:.1px;font-weight:400}.text-body-sm{font-size:13px;line-height:20px;letter-spacing:.2px;font-weight:400}.text-display-md-mobile{font-size:28px;line-height:34px;letter-spacing:-.25px;font-weight:600}.text-headline-lg{font-size:36px;line-height:44px;letter-spacing:-.25px;font-weight:600}.text-headline-md{font-size:28px;line-height:34px;letter-spacing:0;font-weight:600}.text-label-lg{font-size:14px;line-height:20px;letter-spacing:.5px;font-weight:700}.text-label-md{font-size:12px;line-height:16px;letter-spacing:.6px;font-weight:700}.text-label-sm{font-size:12px;line-height:14px;letter-spacing:.8px;font-weight:700}.text-title-lg{font-size:20px;line-height:28px;letter-spacing:0;font-weight:700}.text-title-md{font-size:16px;line-height:24px;letter-spacing:.1px;font-weight:700}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-light-error{--tw-text-opacity:1;color:rgb(186 26 26/var(--tw-text-opacity,1))}.text-light-on-primary{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-light-on-primary\/70{color:hsla(0,0%,100%,.7)}.text-light-on-primary\/80{color:hsla(0,0%,100%,.8)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-20{opacity:.2}.opacity-40{opacity:.4}.opacity-55{opacity:.55}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.opacity-85{opacity:.85}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-image-zoom{transition-duration:.6s}.duration-state-change{transition-duration:.18s}.duration-surface-enter{transition-duration:.45s}.ease-image-zoom{transition-timing-function:cubic-bezier(.22,1,.36,1)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.ease-state-change{transition-timing-function:cubic-bezier(.2,0,0,1)}.ease-surface-enter{transition-timing-function:cubic-bezier(.16,1,.3,1)}.selection\:bg-light-primary ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(152 57 29/var(--tw-bg-opacity,1))}.selection\:bg-light-primary ::selection{--tw-bg-opacity:1;background-color:rgb(152 57 29/var(--tw-bg-opacity,1))}.selection\:text-light-on-primary ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-light-on-primary ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-light-primary::-moz-selection{--tw-bg-opacity:1;background-color:rgb(152 57 29/var(--tw-bg-opacity,1))}.selection\:bg-light-primary::selection{--tw-bg-opacity:1;background-color:rgb(152 57 29/var(--tw-bg-opacity,1))}.selection\:text-light-on-primary::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-light-on-primary::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:opacity-100:hover{opacity:1}.hover\:opacity-75:hover{opacity:.75}.hover\:opacity-80:hover{opacity:.8}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-light-primary:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(152 57 29/var(--tw-ring-opacity,1))}.focus-visible\:outline-none:focus-visible{outline:2px solid transparent;outline-offset:2px}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-visible\:ring-light-primary:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(152 57 29/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.group:hover .group-hover\:scale-105{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:640px){.sm\:left-8{left:2rem}.sm\:right-8{right:2rem}.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:w-80{width:20rem}.sm\:w-auto{width:auto}.sm\:columns-2{-moz-columns:2;column-count:2}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-10{padding:2.5rem}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-4{grid-column:span 4/span 4}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:self-auto{align-self:auto}.md\:p-12{padding:3rem}.md\:p-14{padding:3.5rem}.md\:px-8{padding-left:2rem;padding-right:2rem}.md\:py-20{padding-top:5rem;padding-bottom:5rem}.md\:py-24{padding-top:6rem;padding-bottom:6rem}.md\:py-36{padding-top:9rem;padding-bottom:9rem}.md\:text-display-md{font-size:48px;line-height:54px;letter-spacing:-.5px;font-weight:600}}@media (min-width:1024px){.lg\:col-span-1{grid-column:span 1/span 1}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:aspect-auto{aspect-ratio:auto}.lg\:columns-3{-moz-columns:3;column-count:3}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-end{align-items:flex-end}.lg\:gap-16{gap:4rem}}</style>
+  <style id="modern">
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+body{font-feature-settings:"ss01";-webkit-font-smoothing:antialiased;background:var(--t-bg)}
+section[id]{scroll-margin-top:96px}
+.font-headline{font-weight:400!important;letter-spacing:-.012em}
+h2.font-headline{font-size:clamp(2.6rem,6vw,5rem)!important;line-height:.98!important;letter-spacing:-.025em!important;text-wrap:balance}
+#reservation h2,#newsletter h2,#contact h2{font-size:clamp(2.4rem,4.5vw,3.6rem)!important}
+.eyebrow{display:inline-flex;align-items:center;gap:.75rem;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.eyebrow::before{content:"";width:2rem;height:1px;background:currentColor}
+main>section:not(#hero){padding-block:clamp(4.5rem,10vw,8.5rem)}
+
+/* Floating glass navigation */
+#main-navbar>div:first-child{margin-top:.75rem;width:calc(100% - 1.5rem);height:4.25rem;border:1px solid transparent;border-radius:999px;padding-inline:.9rem .75rem;transition:background-color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
+#main-navbar.glass-nav-scrolled{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#main-navbar.glass-nav-scrolled>div:first-child{background:color-mix(in srgb,var(--t-surface) 82%,transparent);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-color:color-mix(in srgb,var(--t-border) 65%,transparent);box-shadow:0 12px 40px -12px rgb(20 10 6/.22)}
+#mobile-drawer{margin:.5rem .75rem 0;border:1px solid var(--t-border);border-radius:1.5rem}
+#theme-popover{transform-origin:top right;animation:pop .28s var(--ease)}
+#mobile-drawer:not([hidden]){animation:pop .28s var(--ease);transform-origin:top right}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(-6px)}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:3.25rem;padding:0 1.6rem;border-radius:999px;font-size:.9rem;font-weight:700}
+.btn-solid{background:var(--t-primary);color:var(--t-on-primary)}
+.btn-ghost{border:1px solid rgb(255 255 255/.3);color:#fff;background:rgb(255 255 255/.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+a[class*="rounded-full"],button[class*="rounded-full"],.btn{transition:transform .22s var(--ease),background-color .22s var(--ease),color .22s var(--ease)}
+a[class*="rounded-full"]:active,button[class*="rounded-full"]:active,.btn:active{transform:scale(.96);transition-duration:80ms}
+@media (hover:hover){.btn-solid:hover{background:var(--t-primary-hover)}.btn-ghost:hover{background:rgb(255 255 255/.16)}}
+:focus-visible{outline:2px solid var(--t-primary);outline-offset:3px}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(to top,rgb(12 7 5/.92),rgb(12 7 5/.25) 60%,rgb(12 7 5/.5))}
+.hero-inner{position:relative;width:100%;max-width:80rem;margin:auto;padding:8rem clamp(1.25rem,4vw,2rem) 2rem;align-self:flex-end}
+.hero-kicker{display:flex;align-items:center;gap:.7rem;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.hero-kicker span{width:.45rem;height:.45rem;border-radius:50%;background:#e8915f;box-shadow:0 0 14px 3px #e8915f99;flex:none}
+.hero-title{font-family:"Instrument Serif",serif;font-size:clamp(3.4rem,10.5vw,9.5rem);line-height:.9;letter-spacing:-.035em;margin:1.25rem 0 2.25rem}
+.hero-title em{color:#f3b28c}
+.hero-row{display:flex;flex-wrap:wrap;gap:1.75rem;justify-content:space-between;align-items:flex-end}
+.hero-row p{max-width:30rem;font-size:1.05rem;line-height:1.7;color:rgb(255 255 255/.82)}
+.hero-hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin-top:2.75rem;border-top:1px solid rgb(255 255 255/.18)}
+.hero-hours div{display:flex;flex-direction:column;gap:.2rem;padding-top:1.1rem}
+.hero-hours dt{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.hero-hours dd{font-size:.95rem;font-weight:600}
+.js .enter{animation:rise .9s var(--ease) var(--d) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+.hero-video-btn{position:absolute;z-index:2;top:6.5rem;right:clamp(1.25rem,4vw,2rem);width:2.75rem;height:2.75rem;border-radius:50%;display:grid;place-items:center;border:1px solid rgb(255 255 255/.3);background:rgb(12 7 5/.4);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.star-fill{font-variation-settings:"FILL" 1}
+
+/* Arabic */
+[lang=ar]{font-family:"Amiri",serif;letter-spacing:0!important;font-style:normal}
+.ar-line{font-size:1.6rem;line-height:1.7;margin-top:.5rem;color:var(--t-primary)}
+#chefs-special .ar-line,.t-dark-section .ar-line{color:#e8b184}
+.hero-ar{font-size:clamp(1.5rem,3vw,2.4rem);color:#f3d2b5;margin:-1.25rem 0 1.75rem}
+.ar-name{display:block;margin-top:.15rem;font-size:1.15rem;color:var(--t-accent)}
+.marquee [lang=ar]{font-size:1.7rem}
+.wordmark [lang=ar]{font-weight:700;line-height:1.3}
+.wordmark{line-height:1.5!important;margin-bottom:-2rem!important;font-size:18vw!important;background:none!important;color:rgb(255 255 255/.12)!important}
+
+/* Geometric lattice on dark sections */
+#chefs-special,#video-experience,footer,.marquee{position:relative;isolation:isolate}
+#chefs-special::before,footer::before,.marquee::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23d9a066' stroke-opacity='.16'%3E%3Cpath d='M22 22h36v36H22zM40 14.5 65.5 40 40 65.5 14.5 40zM0 40h14.5M65.5 40H80M40 0v14.5M40 65.5V80'/%3E%3C/svg%3E")}
+
+/* Marquee */
+.marquee{overflow:hidden;border-top:1px solid rgb(255 255 255/.12);padding:1.25rem 0;white-space:nowrap}
+.marquee div{display:flex;width:max-content;gap:2.5rem;padding-right:2.5rem;align-items:center;animation:slide 60s linear infinite}
+.marquee span{font:italic 1.6rem "Instrument Serif",serif}
+.marquee i{font-style:normal;color:#e8915f;font-size:.7rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Bento signatures */
+.bento{display:grid;gap:1rem;grid-template-columns:1fr;grid-auto-rows:24rem}
+@media(min-width:640px){.bento{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:21rem}.bento>:nth-child(1){grid-area:span 2/span 2}.bento>:nth-child(4){grid-column:span 2}}
+.bento article{position:relative;border:0;border-radius:1.75rem;background:#140c09}
+.bento article>div:first-child{position:absolute;inset:0;aspect-ratio:auto}
+.bento article>div:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(12 7 5/.94) 8%,rgb(12 7 5/.45) 45%,transparent 70%)}
+.bento article>div:first-child>span{z-index:2}
+.bento article>div:first-child>span:last-child{top:.75rem;right:.75rem;bottom:auto}
+.bento article>div:last-child{position:relative;z-index:1;justify-content:flex-end;pointer-events:none}
+.bento article :is(h3,p,.t-accent-text){color:#fff}
+.bento article .t-accent-text{opacity:.7}
+.bento article p{opacity:.78}
+.bento>:nth-child(1) h3{font-size:clamp(2rem,3.5vw,3.25rem);line-height:1}
+
+/* Dining spaces mosaic */
+.spaces{display:grid;gap:1rem;grid-template-columns:1fr;grid-auto-rows:19rem}
+@media(min-width:768px){.spaces{grid-template-columns:repeat(6,1fr)}.spaces>*{grid-column:span 2}.spaces>:nth-child(1),.spaces>:nth-child(4){grid-column:span 4}.spaces>:nth-child(5){grid-column:span 6}}
+.spaces article{aspect-ratio:auto;border-radius:1.75rem}
+.spaces h3{font-size:2.1rem}
+
+/* Menu */
+[role=tablist] .menu-tab,.dietary-btn{border-width:1px}
+.menu-list{display:grid;gap:0 4rem;grid-template-columns:1fr;max-width:68rem;margin-inline:auto}
+@media(min-width:768px){.menu-list{grid-template-columns:1fr 1fr}}
+.dish{padding:1.6rem 0;border-bottom:1px solid var(--t-border);animation:rise .5s var(--ease) calc(var(--i)*55ms) backwards}
+.dish-head{display:flex;align-items:baseline;gap:.75rem}
+.dish h3{font:400 1.7rem/1.15 "Instrument Serif",serif;color:var(--t-text)}
+.leader{flex:1;min-width:1rem;border-bottom:2px dotted var(--t-border)}
+.price{font-weight:700;color:var(--t-primary)}
+.dish p{margin-top:.4rem;color:var(--t-text-muted);font-size:.9rem;line-height:1.65}
+.dish ul{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.7rem;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t-accent)}
+#theme-grid span{color:var(--t-text)}
+
+/* Surfaces, media, forms */
+main .rounded-2xl{border-radius:1.75rem}
+#about .aspect-\[4\/3\]:first-child{aspect-ratio:4/5;max-height:40rem;width:100%}
+#about .absolute{aspect-ratio:4/3}
+#testimonial-quote{font-size:clamp(1.8rem,3.6vw,3rem)!important;line-height:1.15!important}
+#testimonials .shadow-lg{background:none;border:0;box-shadow:none;padding-block:0}
+#reservation-form :is(input,select,textarea){border-radius:1rem;min-height:3.25rem;background:color-mix(in srgb,var(--t-bg) 70%,var(--t-surface))}
+#offers article{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+@media(hover:hover){#offers article:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgb(30 14 8/.35)}}
+.wordmark{font-family:"Instrument Serif",serif;font-size:22vw;line-height:.75;text-align:center;letter-spacing:-.04em;margin-top:3rem;margin-bottom:-3.5rem;background:linear-gradient(rgb(255 255 255/.16),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+footer{overflow:hidden}
+
+/* Scroll reveal */
+.js .reveal-up{opacity:0;translate:0 32px;transition:opacity .8s var(--ease),translate .8s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease)}
+.js .reveal-up.is-visible{opacity:1;translate:0 0}
+
+@media(prefers-reduced-motion:reduce){.js .reveal-up{opacity:1;translate:none;transition:none}.js .enter,.dish,.marquee div,#theme-popover,#mobile-drawer:not([hidden]){animation:none}}
+@media(prefers-reduced-transparency:reduce){#main-navbar.glass-nav-scrolled>div:first-child{background:var(--t-surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
+</head>
+<body class="t-bg font-body antialiased selection:bg-light-primary selection:text-light-on-primary overflow-x-hidden">
+
+  <!-- SCENE 1: PREMIUM NAVIGATION -->
+  <header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-surface-enter ease-surface-enter">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-lg px-1">
+        <span class="w-9 h-9 rounded-full t-primary-bg flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+        </span>
+        <div class="flex flex-col">
+          <span id="nav-brand-name" class="font-headline text-title-lg tracking-tight leading-none text-light-on-primary transition-colors" data-design-text-token="title-lg">Skyfood</span>
+          <span id="nav-brand-sub" class="font-body text-label-sm tracking-widest uppercase opacity-80 text-light-on-primary transition-colors" data-design-text-token="label-sm">Doha · <bdi lang="ar">الدوحة</bdi></span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+        <a href="#hero" class="nav-link font-body text-label-lg text-light-on-primary hover:opacity-75 transition-opacity" data-design-text-token="label-lg">Home</a>
+        <a href="#about" class="nav-link font-body text-label-lg text-light-on-primary hover:opacity-75 transition-opacity" data-design-text-token="label-lg">About</a>
+        <a href="#menu" class="nav-link font-body text-label-lg text-light-on-primary hover:opacity-75 transition-opacity" data-design-text-token="label-lg">Menu</a>
+        <a href="#gallery" class="nav-link font-body text-label-lg text-light-on-primary hover:opacity-75 transition-opacity" data-design-text-token="label-lg">Gallery</a>
+        <a href="#events" class="nav-link font-body text-label-lg text-light-on-primary hover:opacity-75 transition-opacity" data-design-text-token="label-lg">Events</a>
+        <a href="#contact" class="nav-link font-body text-label-lg text-light-on-primary hover:opacity-75 transition-opacity" data-design-text-token="label-lg">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Switcher + Reserve CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-3 relative">
+        <!-- Theme Switcher Button -->
+        <button id="theme-toggle-btn" type="button" aria-expanded="false" aria-controls="theme-popover" aria-label="Switch website color theme" class="inline-flex items-center gap-2 rounded-full glass-card px-3.5 py-2 text-light-on-primary transition duration-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+          <span id="active-theme-label" class="hidden sm:inline font-body text-label-md" data-design-text-token="label-md">Warm Earth</span>
+        </button>
+
+        <!-- Primary Reservation CTA -->
+        <a href="#reservation" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 rounded-full t-primary-bg px-5 py-2.5 shadow-sm transition duration-state-change ease-state-change active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Reserve a Table</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full glass-card text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <!-- 10-Theme Switcher Popover -->
+        <div id="theme-popover" hidden role="dialog" aria-label="Select website theme" class="absolute right-0 top-14 w-72 sm:w-80 rounded-2xl t-surface border t-border shadow-2xl p-4 z-50">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b t-border">
+            <span class="font-headline text-title-lg t-text" data-design-text-token="title-lg">Select Theme</span>
+            <button id="theme-close-btn" type="button" aria-label="Close theme switcher" class="w-7 h-7 rounded-full flex items-center justify-center t-text-muted hover:opacity-75">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div id="theme-grid" class="grid grid-cols-2 gap-2">
+            <!-- Populated via JS for all 10 themes -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" hidden class="lg:hidden t-surface border-b t-border shadow-xl px-6 py-6">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-4">
+        <a href="#hero" class="mobile-nav-link font-headline text-headline-md t-text">Home</a>
+        <a href="#about" class="mobile-nav-link font-headline text-headline-md t-text">About</a>
+        <a href="#menu" class="mobile-nav-link font-headline text-headline-md t-text">Menu</a>
+        <a href="#gallery" class="mobile-nav-link font-headline text-headline-md t-text">Gallery</a>
+        <a href="#events" class="mobile-nav-link font-headline text-headline-md t-text">Events</a>
+        <a href="#contact" class="mobile-nav-link font-headline text-headline-md t-text">Contact</a>
+        <a href="#reservation" class="mobile-nav-link mt-2 inline-flex items-center justify-center rounded-full t-primary-bg px-6 py-3 font-body text-label-lg">Reserve a Table</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCENE 2: CINEMATIC HERO SECTION -->
+    <section id="hero" class="hero t-dark-section">
+      <div class="absolute inset-0 overflow-hidden">
+        <video id="hero-video" class="w-full h-full object-cover" poster="videos/hero-poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"><source src="videos/hero.mp4" type="video/mp4"></video>
+        <div class="hero-shade"></div>
+      </div>
+      <button id="hero-video-btn" type="button" class="hero-video-btn" aria-label="Play background video"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button>
+      <div class="hero-inner">
+        <p class="hero-kicker enter" style="--d:0ms"><span></span>Wood-Fired Arabian &amp; Mediterranean · Doha</p>
+        <h1 class="hero-title enter" style="--d:80ms">Where coastal fire<br>meets <em>quiet luxury.</em></h1>
+        <p class="hero-ar enter" style="--d:120ms"><bdi lang="ar">حيث تلتقي نار الساحل بالفخامة الهادئة</bdi></p>
+        <div class="hero-row enter" style="--d:160ms">
+          <p>Gulf seafood and seasonal harvests cooked over olive wood, served with Arabian hospitality in an intimate, lantern-lit dining room.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#reservation" class="btn btn-solid">Reserve a Table <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a>
+            <a href="#menu" class="btn btn-ghost">Explore Menu</a>
+          </div>
+        </div>
+        <dl class="hero-hours enter" style="--d:240ms"><div><dt>Tue – Thu</dt><dd class="tabular-nums">5:30 – 10:00 PM</dd></div><div><dt>Fri – Sun</dt><dd class="tabular-nums">5:00 – 11:00 PM</dd></div><div><dt>Friday Brunch</dt><dd class="tabular-nums">12:30 – 3:30 PM</dd></div></dl>
+      </div>
+    </section>
+
+    <div class="marquee t-dark-section" aria-hidden="true"><div><span>Olive-wood hearth</span><i>✦</i><span lang="ar"><bdi>أهلاً وسهلاً</bdi></span><i>✦</i><span>Qatari farm harvests</span><i>✦</i><span>Gulf day-boat seafood</span><i>✦</i><span>Olive-wood hearth</span><i>✦</i><span lang="ar"><bdi>أهلاً وسهلاً</bdi></span><i>✦</i><span>Qatari farm harvests</span><i>✦</i><span>Gulf day-boat seafood</span><i>✦</i><span>Olive-wood hearth</span><i>✦</i><span lang="ar"><bdi>أهلاً وسهلاً</bdi></span><i>✦</i><span>Qatari farm harvests</span><i>✦</i><span>Gulf day-boat seafood</span><i>✦</i><span>Olive-wood hearth</span><i>✦</i><span lang="ar"><bdi>أهلاً وسهلاً</bdi></span><i>✦</i><span>Qatari farm harvests</span><i>✦</i><span>Gulf day-boat seafood</span><i>✦</i></div></div>
+
+    <!-- SCENE 3: RESTAURANT INTRODUCTION -->
+    <section id="about" class="py-16 md:py-24 px-5 md:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Overlapping Editorial Image Cards -->
+        <div class="lg:col-span-6 relative reveal-up">
+          <div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" alt="Open wood-fired hearth in Skyfood kitchen" class="w-full h-full object-cover">
+          </div>
+          <div class="hidden sm:block absolute -bottom-8 -right-6 w-56 rounded-2xl overflow-hidden shadow-2xl border-4 border-light-surface aspect-[4/3]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8" alt="Artisanal burrata with roasted figs" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <!-- Brand Story & Animated Statistics -->
+        <div class="lg:col-span-6 flex flex-col gap-6 reveal-up">
+          <span class="eyebrow t-primary-text" data-design-text-token="label-md">Our Philosophy</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md t-text text-balance" data-design-text-token="display-md">
+            Honest Ingredients, Patient Fire, Unhurried Table.
+          </h2>
+<p class="ar-line"><bdi lang="ar">مكوّنات أصيلة، ونار هادئة</bdi></p>
+          <p class="font-body text-body-lg t-text-muted text-pretty" data-design-text-token="body-lg">
+            Founded in 2008, Skyfood celebrates the timeless dialogue between Mediterranean coastal traditions and the flavours of the Arabian Gulf. Every dish begins at our custom olive-wood hearth—roasted slowly to coax out natural sweetness and depth.
+          </p>
+          <p class="font-body text-body-md t-text-muted text-pretty" data-design-text-token="body-md">
+            From hand-rolled saffron pastas to line-caught sea bass delivered at dawn, our dining room is designed for lingering conversation and memorable celebrations.
+          </p>
+
+          <!-- Statistics Grid -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t t-border">
+            <div class="flex flex-col gap-1">
+              <span class="font-headline text-headline-lg t-primary-text tabular-nums" data-count-target="18" data-design-text-token="headline-lg">18+</span>
+              <span class="font-body text-body-sm t-text-muted" data-design-text-token="body-sm">Years of Heritage</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-headline text-headline-lg t-primary-text tabular-nums" data-count-target="42" data-design-text-token="headline-lg">42</span>
+              <span class="font-body text-body-sm t-text-muted" data-design-text-token="body-sm">Signature Dishes</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-headline text-headline-lg t-primary-text tabular-nums" data-count-target="24" data-design-text-token="headline-lg">24</span>
+              <span class="font-body text-body-sm t-text-muted" data-design-text-token="body-sm">House Mocktails</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: SIGNATURE DISHES -->
+    <section id="signatures" class="py-16 md:py-24 t-surface-alt">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-up">
+          <div class="max-w-xl">
+            <span class="eyebrow t-primary-text" data-design-text-token="label-md">Curated Signatures</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2" data-design-text-token="display-md">
+              Plates That Define Our Kitchen
+            </h2>
+<p class="ar-line"><bdi lang="ar">أطباقنا المميّزة</bdi></p>
+          </div>
+          <a href="#menu" class="inline-flex items-center gap-2 rounded-full t-primary-bg px-6 py-3 self-start md:self-auto shadow-sm transition duration-state-change active:scale-95">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">View Full Menu</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="bento">
+          <!-- Dish 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ" alt="Wood-Fired Mediterranean Sea Bass" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Chef&#39;s Special</span>
+              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 165</span>
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1">
+              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Seafood</span>
+              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Wood-Fired Sea Bass</h3>
+              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Wild branzino roasted over olive wood with saffron fennel pollen, charred lemon, and herb oil.</p>
+            </div>
+          </article>
+
+          <!-- Dish 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx4wWSjjuCxexGpVVrDEPezGkj6f68sd4dwxZK2n0S2S6expDnpHtyNzF7c1GyA8jnC_Jzonu17dhQjI1PhgSCdiXc0TtRKMWPURw4QlTLrG2ocGck4oq68wXlHdhYnVZDfWDZVHyMuF8UVsDla-LQYLITDhNNj3XCbfw4oKXHQ7r44zKFi7Y3ULmDV3iBc--3oIxEsJ1BLwX8AWYM--ro_5bEu_amI114c75q0ngBtYIKJe3hbrca9gqnDA" alt="Black Truffle Wagyu Tartare" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Popular</span>
+              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 125</span>
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1">
+              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Starter</span>
+              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Truffle Wagyu Tartare</h3>
+              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Hand-cut A5 wagyu, shaved Périgord black truffle, cured farm yolk, and grilled sourdough crisps.</p>
+            </div>
+          </article>
+
+          <!-- Dish 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoWh_896DU7Om9R1uhIWDZWdVJ_o0Leo13bv44glX2RQyQgo2hOT90TmSChasnaJGZM2tg4rwlgsMj2sS8df7CjS0QNLe7CV78_zy9S086BwPhTcwBPxyxlwszJ37b24OPd-5RtZmc-fgGNFNDHxJPESk9P0fQ7A8AuQOzIt5ddDNv4iCnNTm4BUcweySo0BX1FB_B1QvqaicIbBRfCBo-r8zqz9f6RESmxCOnyUQ9WlN1JWXXahs8lHrC3cn7" alt="Saffron Scallop Risotto" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Popular</span>
+              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 155</span>
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1">
+              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Main Course</span>
+              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Saffron Scallop Risotto</h3>
+              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Aged Acquerello carnaroli rice, seared Hokkaido scallops, and 24-month Parmigiano foam.</p>
+            </div>
+          </article>
+
+          <!-- Dish 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="group rounded-2xl t-surface border t-border overflow-hidden shadow-sm hover:shadow-xl transition duration-surface-enter flex flex-col h-full reveal-up">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1WoWDFzienpW9HAjs2wTWn4Y8Xz1GDjuxEN_7VgeW_X5XhaTPr_LiA71SSxxVgl2w91eEdrz9NXgGeFJm-8L4FDHnoJ0iHEMo6Vudz3ji7p4o8a1cKK3bOi6vvY3eg0UWCvzTFGorYKhCJIPkNLkY3aew2kMexJuT-Vgk6cygc9qsxosuzYnQ2aozBTIPML48jQtifHi1kLYMcHM2nc4WYae4gLDCgjuEuqCUfeXFTRfXYjS7bUKcrW93VMVH" alt="Caramelized Fig Mille-Feuille" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+              <span class="absolute top-3 left-3 rounded-full glass-badge px-3 py-1 font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Seasonal</span>
+              <span class="absolute bottom-3 right-3 rounded-full t-primary-bg px-3.5 py-1 font-body text-label-lg tabular-nums shadow-md" data-design-text-token="label-lg">QAR 75</span>
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1">
+              <span class="font-body text-label-sm uppercase tracking-wider t-accent-text" data-design-text-token="label-sm">Dessert</span>
+              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Fig Mille-Feuille</h3>
+              <p class="font-body text-body-sm t-text-muted text-pretty" data-design-text-token="body-sm">Crisp caramelized puff pastry, Bronte pistachio crémeux, and honey-roasted black mission figs.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: INTERACTIVE FOOD MENU -->
+    <section id="menu" class="py-16 md:py-24 px-5 md:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+        <span class="eyebrow t-primary-text" data-design-text-token="label-md">Seasonal Menu</span>
+        <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2" data-design-text-token="display-md">
+          Crafted for Every Course
+        </h2>
+<p class="ar-line"><bdi lang="ar">قائمة الطعام</bdi></p>
+        <p class="font-body text-body-md t-text-muted mt-3" data-design-text-token="body-md">
+          Explore our evening offerings by course. Dietary indicators note vegetarian and spiced preparations.
+        </p>
+      </div>
+
+      <!-- Category Tabs & Dietary Filters -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Food Menu Categories" class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+          <button type="button" role="tab" data-menu-tab="starters" aria-selected="true" class="menu-tab rounded-full px-5 py-2.5 font-body text-label-lg t-primary-bg shadow-sm transition duration-state-change">Starters</button>
+          <button type="button" role="tab" data-menu-tab="mains" aria-selected="false" class="menu-tab rounded-full px-5 py-2.5 font-body text-label-lg t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Main Course</button>
+          <button type="button" role="tab" data-menu-tab="seafood" aria-selected="false" class="menu-tab rounded-full px-5 py-2.5 font-body text-label-lg t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Seafood</button>
+          <button type="button" role="tab" data-menu-tab="vegetarian" aria-selected="false" class="menu-tab rounded-full px-5 py-2.5 font-body text-label-lg t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Vegetarian</button>
+          <button type="button" role="tab" data-menu-tab="desserts" aria-selected="false" class="menu-tab rounded-full px-5 py-2.5 font-body text-label-lg t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Desserts</button>
+          <button type="button" role="tab" data-menu-tab="beverages" aria-selected="false" class="menu-tab rounded-full px-5 py-2.5 font-body text-label-lg t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Beverages</button>
+        </div>
+
+        <!-- Dietary Filters Row -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b t-border">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Dietary preferences">
+            <span class="font-body text-label-md t-text-muted mr-1" data-design-text-token="label-md">Dietary:</span>
+            <button type="button" data-dietary-filter="all" aria-pressed="true" class="dietary-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-label-md t-accent-bg shadow-sm transition duration-state-change">All</button>
+            <button type="button" data-dietary-filter="veg" aria-pressed="false" class="dietary-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-label-md t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">eco</span>
+              <span>Vegetarian</span>
+            </button>
+            <button type="button" data-dietary-filter="spicy" aria-pressed="false" class="dietary-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-label-md t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_fire_department</span>
+              <span>Spiced</span>
+            </button>
+            <button type="button" data-dietary-filter="gf" aria-pressed="false" class="dietary-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-body text-label-md t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">
+              <span>Gluten-Free</span>
+            </button>
+          </div>
+          <span id="menu-count-label" class="font-body text-body-sm t-text-muted tabular-nums" data-design-text-token="body-sm">4 Dishes</span>
+        </div>
+
+        <!-- Menu Items Grid (populated dynamically for crisp transitions) -->
+        <div id="menu-items-grid" class="menu-list transition-opacity duration-surface-enter">
+          <!-- Initialized by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: CHEF'S SPECIAL -->
+    <section id="chefs-special" class="py-16 md:py-24 t-dark-section overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 reveal-up">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[16/9]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRh89v6ngjZ8kf7hBz4TWUdsJNdQnJvIa11_vdGDyTiLRGSYTfxnVu_z4qMapS2ytPOTvusBpbF5IarmAZG0fR0eOT3T6pSjwmCj09T6Cbc90I_DufyM1ZrZLAol2x_CFmubFA5JU_53w6Ag_7b2l0uPtbtkyVPvPdqZsQgcJ8ESx4bB_-vb8BGiFZ4pVO5tWyBV9hUuFA8eRWx_6ImdOjIVGMGZhC34MPOFi0hnWKtLjCndvaRfNB9Wp9" alt="Dry-Aged Crown of Duck with Blackberry Jus" class="w-full h-full object-cover">
+            <div class="absolute top-4 left-4 rounded-full glass-badge px-4 py-1.5 text-light-on-primary">
+              <span class="font-body text-label-md uppercase tracking-widest" data-design-text-token="label-md">Limited Evening Release</span>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-5 reveal-up">
+          <span class="font-body text-label-md uppercase tracking-widest opacity-75" data-design-text-token="label-md">Chef&#39;s Recommendation</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-primary" data-design-text-token="display-md">
+            14-Day Dry-Aged Liberty Duck
+          </h2>
+          <p class="font-body text-body-lg opacity-85 text-pretty" data-design-text-token="body-lg">
+            Roasted on the bone over olive wood embers until the skin shatters crisp, glazed with late-harvest blackberry jus, silky smoked parsnip purée, and crispy garden sage.
+          </p>
+          <div class="flex items-center gap-6 pt-2">
+            <div>
+              <span class="block font-body text-label-sm uppercase tracking-wider opacity-70" data-design-text-token="label-sm">Per Guest</span>
+              <span class="font-headline text-headline-lg text-light-on-primary tabular-nums" data-design-text-token="headline-lg">QAR 235</span>
+            </div>
+            <a href="#reservation" class="inline-flex items-center gap-2 rounded-full t-primary-bg px-6 py-3 shadow-lg transition duration-state-change active:scale-95">
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Reserve for Tasting</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: RESTAURANT EXPERIENCE -->
+    <section id="experiences" class="py-16 md:py-24 px-5 md:px-8 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+        <span class="eyebrow t-primary-text" data-design-text-token="label-md">Dining Spaces</span>
+        <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2" data-design-text-token="display-md">
+          Five Distinct Ways to Gather
+        </h2>
+<p class="ar-line"><bdi lang="ar">خمس طرق للّقاء</bdi></p>
+      </div>
+
+      <div class="spaces">
+        <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md reveal-up">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwUn3bZsYW0i-xCnpU-eSwSqkNExvNsTKGbERoqmg7ZaMAYKXTMAo8zLHXh4RCald1k2YANv-Wmc2RFe7ITUdfFS5hW25iTvA8pdFLRnIrnjIQEzQ1FLK5ffetNgchPJuHPNWvHfjv1SxAJ43BcAvzse0shknnJAReUcuBGR7RuGRDQeHwvWKg3MzY4o4-SqVw0G8OpA-ziac8zatWbTMQHmcQ1npP5cqbSWr6ZD_63FzPWI3_AQklwc4" alt="Fine Dining Main Room" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Fine Dining</h3>
+            <p class="font-body text-body-sm opacity-85 mt-1" data-design-text-token="body-sm">Lantern-lit main salon with attentive service and tasting menus.</p>
+          </div>
+        </article>
+
+        <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md reveal-up">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXAya5uieST1saLCbjqNaeo1egU3_c2IDqly5mwhef2211QWZxdqt4mvbq7UXyyFfB4mZfvbmytjDhk3dcxq4R-cRKD0cTeQXOan6ifusKLonAIef9oa3REZQyGiG4UioIFxvHFvKOQ3l1vU_EOtXTEYNSVIpv8_RNJn4jUTHEt-P5UlQ5wH8fpSC5Wew6CrlJBpcY6HcMncodumEEugUo8A6EM3olToewUE8ndXmrM9eXe279Dl6THtz3kzM" alt="Outdoor Olive Courtyard" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Outdoor Seating</h3>
+            <p class="font-body text-body-sm opacity-85 mt-1" data-design-text-token="body-sm">Heated stone courtyard beneath ancient olive trees and warm lanterns.</p>
+          </div>
+        </article>
+
+        <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md reveal-up">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVb7-PDKsAASkONEL0fTzZzJrSkIRPyG-F_ZCLXOF6nuSDRimIhsnR3zv5kqDSxnFHIei-T5YuGXwKq60ASFn5sAUJ-xCzHFCE9nCwELXyJIciRj4C_wkt-WuZ1cMS13-P_oFgb5cEvbz5qCtwltQEOJPqGjoeibR-omupiLagkswT5aSwEj7A8pXvgNm951ILniysVaEBeq_74HL7SP8G3i3LrkjrKG3FcTKZvb8QcVqbcsnMfWG_a6V-Jw" alt="Private Majlis Dining" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Private Majlis · <bdi lang="ar">مجلس</bdi></h3>
+            <p class="font-body text-body-sm opacity-85 mt-1" data-design-text-token="body-sm">A private majlis for up to 18 guests, with bespoke menus.</p>
+          </div>
+        </article>
+
+        <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] shadow-md sm:col-span-1 lg:col-span-1 reveal-up">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8" alt="Family Dining Sunday Feast" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Family Dining</h3>
+            <p class="font-body text-body-sm opacity-85 mt-1" data-design-text-token="body-sm">Generous shared-table platters crafted for warm weekend gatherings.</p>
+          </div>
+        </article>
+
+        <article class="group relative rounded-2xl overflow-hidden aspect-[4/3] lg:aspect-auto lg:col-span-2 shadow-md reveal-up">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA" alt="Special Celebrations and Coffee Lounge" class="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 text-light-on-primary">
+            <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Special Celebrations</h3>
+            <p class="font-body text-body-sm opacity-85 mt-1 max-w-lg text-balance" data-design-text-token="body-sm">Milestones, anniversaries, and Arabic coffee and date service curated by our hospitality team.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCENE 8: MASONRY GALLERY WITH LIGHTBOX -->
+    <section id="gallery" class="py-16 md:py-24 t-surface-alt">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-up">
+          <div>
+            <span class="eyebrow t-primary-text" data-design-text-token="label-md">Visual Journal</span>
+            <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2" data-design-text-token="display-md">Inside Skyfood</h2>
+<p class="ar-line"><bdi lang="ar">من داخل سكاي فود</bdi></p>
+          </div>
+
+          <!-- Gallery Category Filter Pills -->
+          <div role="tablist" aria-label="Gallery categories" class="flex flex-wrap items-center gap-2">
+            <button type="button" role="tab" data-gallery-filter="all" aria-selected="true" class="gallery-filter-btn rounded-full px-4 py-2 font-body text-label-md t-primary-bg shadow-sm transition duration-state-change">All</button>
+            <button type="button" role="tab" data-gallery-filter="interiors" aria-selected="false" class="gallery-filter-btn rounded-full px-4 py-2 font-body text-label-md t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Interiors</button>
+            <button type="button" role="tab" data-gallery-filter="food" aria-selected="false" class="gallery-filter-btn rounded-full px-4 py-2 font-body text-label-md t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Signature Food</button>
+            <button type="button" role="tab" data-gallery-filter="experiences" aria-selected="false" class="gallery-filter-btn rounded-full px-4 py-2 font-body text-label-md t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Experiences</button>
+            <button type="button" role="tab" data-gallery-filter="chef" aria-selected="false" class="gallery-filter-btn rounded-full px-4 py-2 font-body text-label-md t-surface border t-border t-text-muted transition duration-state-change hover:opacity-80">Chef &amp; Prep</button>
+          </div>
+        </div>
+
+        <div id="masonry-gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+          <button type="button" data-category="interiors" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Main Dining Room — Warm Candlelight &amp; Terracotta Plaster">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDwUn3bZsYW0i-xCnpU-eSwSqkNExvNsTKGbERoqmg7ZaMAYKXTMAo8zLHXh4RCald1k2YANv-Wmc2RFe7ITUdfFS5hW25iTvA8pdFLRnIrnjIQEzQ1FLK5ffetNgchPJuHPNWvHfjv1SxAJ43BcAvzse0shknnJAReUcuBGR7RuGRDQeHwvWKg3MzY4o4-SqVw0G8OpA-ziac8zatWbTMQHmcQ1npP5cqbSWr6ZD_63FzPWI3_AQklwc4" alt="Main dining room interior" class="w-full aspect-[16/10] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Interiors</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">Main Dining Salon</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Pomegranate Rosemary Cooler at the Marble Counter">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA" alt="Pomegranate rosemary cooler" class="w-full aspect-[3/4] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Signature Food</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">Pomegranate Rosemary Cooler</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Wood-Fired Mediterranean Sea Bass with Saffron Fennel">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ" alt="Wood-fired sea bass" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Signature Food</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">Wood-Fired Sea Bass</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="chef" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Executive Chef Julian Mercer — Precision Evening Plating">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1w67ZDwPrvPVcPUbF4lHbLzRppn2VWVNmLsQUaWIEyTG3IjwhYl6OVvFtM9XCR0IketV6xVPXsjR8GnDfLPsGWWzP7vmxVnEhtOXl7TpL0KI2X6CbxMdyaUEKvGFLY6j6PaYiSRprCtHIZZe3BDjV9ehf6UJpCxYpOrpYBjstLDTJgUPwtbSwHD62FcQxNuNtAZPdIEGzE2CSpe8o-4kn5d2PQcXjrwy22P44BmAQbqqeb-CG-A" alt="Executive Chef Julian Mercer plating" class="w-full aspect-[3/4] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Chef &amp; Prep</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">Evening Pass &amp; Plating</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="experiences" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="The Majlis — Private Celebrations for up to 18 Guests">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVb7-PDKsAASkONEL0fTzZzJrSkIRPyG-F_ZCLXOF6nuSDRimIhsnR3zv5kqDSxnFHIei-T5YuGXwKq60ASFn5sAUJ-xCzHFCE9nCwELXyJIciRj4C_wkt-WuZ1cMS13-P_oFgb5cEvbz5qCtwltQEOJPqGjoeibR-omupiLagkswT5aSwEj7A8pXvgNm951ILniysVaEBeq_74HL7SP8G3i3LrkjrKG3FcTKZvb8QcVqbcsnMfWG_a6V-Jw" alt="Private majlis dining room" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Experiences</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">The Private Majlis</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Hand-Cut Wagyu Tartare with Black Truffle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx4wWSjjuCxexGpVVrDEPezGkj6f68sd4dwxZK2n0S2S6expDnpHtyNzF7c1GyA8jnC_Jzonu17dhQjI1PhgSCdiXc0TtRKMWPURw4QlTLrG2ocGck4oq68wXlHdhYnVZDfWDZVHyMuF8UVsDla-LQYLITDhNNj3XCbfw4oKXHQ7r44zKFi7Y3ULmDV3iBc--3oIxEsJ1BLwX8AWYM--ro_5bEu_amI114c75q0ngBtYIKJe3hbrca9gqnDA" alt="Wagyu tartare" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Signature Food</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">Truffle Wagyu Tartare</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="experiences" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Twilight Olive Courtyard Terrace">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXAya5uieST1saLCbjqNaeo1egU3_c2IDqly5mwhef2211QWZxdqt4mvbq7UXyyFfB4mZfvbmytjDhk3dcxq4R-cRKD0cTeQXOan6ifusKLonAIef9oa3REZQyGiG4UioIFxvHFvKOQ3l1vU_EOtXTEYNSVIpv8_RNJn4jUTHEt-P5UlQ5wH8fpSC5Wew6CrlJBpcY6HcMncodumEEugUo8A6EM3olToewUE8ndXmrM9eXe279Dl6THtz3kzM" alt="Outdoor courtyard terrace" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Experiences</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">Olive Courtyard Terrace</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="chef" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Seasoned Olive-Wood Hearth &amp; Copper Cookware">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" alt="Wood-fired hearth kitchen" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Chef &amp; Prep</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">The Olive-Wood Hearth</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" data-category="food" class="gallery-item group relative block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" data-caption="Caramelized Fig Mille-Feuille with Bronte Pistachio">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1WoWDFzienpW9HAjs2wTWn4Y8Xz1GDjuxEN_7VgeW_X5XhaTPr_LiA71SSxxVgl2w91eEdrz9NXgGeFJm-8L4FDHnoJ0iHEMo6Vudz3ji7p4o8a1cKK3bOi6vvY3eg0UWCvzTFGorYKhCJIPkNLkY3aew2kMexJuT-Vgk6cygc9qsxosuzYnQ2aozBTIPML48jQtifHi1kLYMcHM2nc4WYae4gLDCgjuEuqCUfeXFTRfXYjS7bUKcrW93VMVH" alt="Fig mille-feuille dessert" class="w-full aspect-[4/3] object-cover transition-transform duration-image-zoom group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-between p-5 text-left">
+              <span class="self-end rounded-full glass-card p-2.5 text-light-on-primary"><span class="material-symbols-outlined text-title-md" aria-hidden="true">zoom_in</span></span>
+              <div>
+                <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Signature Food</span>
+                <p class="font-headline text-title-lg text-light-on-primary mt-0.5" data-design-text-token="title-lg">Fig Mille-Feuille</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 9: CINEMATIC VIDEO EXPERIENCE -->
+    <section id="video-experience" class="relative py-24 md:py-36 overflow-hidden t-dark-section">
+      <!-- Fallback Poster & Ambient Motion Layer -->
+      <img id="video-poster-img" src="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" alt="Hearth kitchen preparation at Skyfood" class="absolute inset-0 w-full h-full object-cover opacity-55 transition-transform duration-image-zoom">
+      <video id="ambient-kitchen-video" class="hidden absolute inset-0 w-full h-full object-cover opacity-60" poster="https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA" playsinline muted loop></video>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/60"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 md:px-8 text-center flex flex-col items-center gap-6">
+        <span class="inline-flex items-center gap-2 rounded-full glass-badge px-4 py-1.5 font-body text-label-md uppercase tracking-widest text-light-on-primary" data-design-text-token="label-md">
+          <span class="w-2 h-2 rounded-full t-primary-bg"></span>
+          <span id="video-status-badge">Behind the Pass · 01:45 Reel</span>
+        </span>
+
+        <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
+          The Rhythm of Live Fire &amp; Evening Service
+        </h2>
+
+        <p class="font-body text-body-md text-light-on-primary/80 max-w-xl text-pretty" data-design-text-token="body-md">
+          Step inside our open hearth as olive wood embers ignite, sauces reduce, and the dining room comes alive for evening service.
+        </p>
+
+        <!-- Play/Pause & Ambient Controls -->
+        <div class="flex items-center gap-4 pt-2">
+          <button id="video-toggle-btn" type="button" aria-label="Play or pause kitchen atmosphere reel" class="w-16 h-16 rounded-full glass-card text-light-on-primary flex items-center justify-center shadow-2xl transition duration-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span id="video-toggle-icon" class="material-symbols-outlined text-headline-lg" aria-hidden="true">play_arrow</span>
+          </button>
+          <div class="text-left">
+            <span id="video-chapter-label" class="block font-body text-label-lg text-light-on-primary" data-design-text-token="label-lg">Play Kitchen Reel</span>
+            <span class="block font-body text-body-sm text-light-on-primary/70" data-design-text-token="body-sm">Atmosphere preview</span>
+          </div>
+        </div>
+
+        <!-- Subtle Glass Progress Bar -->
+        <div class="w-full max-w-md h-1.5 rounded-full bg-white/20 overflow-hidden mt-2">
+          <div id="video-progress-bar" class="h-full w-0 t-primary-bg transition-all duration-300"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 10: CHEF AND KITCHEN -->
+    <section id="chef" class="py-16 md:py-24 px-5 md:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 reveal-up">
+          <div class="rounded-2xl overflow-hidden shadow-xl aspect-[3/4]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1w67ZDwPrvPVcPUbF4lHbLzRppn2VWVNmLsQUaWIEyTG3IjwhYl6OVvFtM9XCR0IketV6xVPXsjR8GnDfLPsGWWzP7vmxVnEhtOXl7TpL0KI2X6CbxMdyaUEKvGFLY6j6PaYiSRprCtHIZZe3BDjV9ehf6UJpCxYpOrpYBjstLDTJgUPwtbSwHD62FcQxNuNtAZPdIEGzE2CSpe8o-4kn5d2PQcXjrwy22P44BmAQbqqeb-CG-A" alt="Executive Chef Julian Mercer plating in the kitchen" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-5 reveal-up">
+          <span class="eyebrow t-primary-text" data-design-text-token="label-md">Executive Chef</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md t-text" data-design-text-token="display-md">Julian Mercer</h2>
+<p class="ar-line"><bdi lang="ar">رئيس الطهاة</bdi></p>
+          <p class="font-body text-body-lg t-text-muted text-pretty" data-design-text-token="body-lg">
+            Trained in Lyon and San Sebastián before coming to Doha, Chef Julian brings two decades of open-hearth mastery to Skyfood. His cooking strips away unnecessary ornament to let peak-season produce, coastal seafood, and olive-wood smoke speak clearly.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="rounded-xl t-surface border t-border p-5">
+              <span class="font-headline text-title-lg t-primary-text" data-design-text-token="title-lg">Wood-Fire Technique</span>
+              <p class="font-body text-body-sm t-text-muted mt-1" data-design-text-token="body-sm">Custom dual-zone hearth fueled by seasoned olive and almond wood.</p>
+            </div>
+            <div class="rounded-xl t-surface border t-border p-5">
+              <span class="font-headline text-title-lg t-primary-text" data-design-text-token="title-lg">Direct Farm Sourcing</span>
+              <p class="font-body text-body-sm t-text-muted mt-1" data-design-text-token="body-sm">Daily harvests from Qatari farms and Gulf day-boats.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 11: CUSTOMER TESTIMONIALS -->
+    <section id="testimonials" class="py-16 md:py-24 t-surface-alt">
+      <div class="max-w-5xl mx-auto px-5 md:px-8 text-center">
+        <span class="eyebrow t-primary-text" data-design-text-token="label-md">Guest Reflections</span>
+        <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2 mb-10" data-design-text-token="display-md">Words from Our Table</h2>
+<p class="ar-line"><bdi lang="ar">آراء ضيوفنا</bdi></p>
+
+        <div class="rounded-2xl t-surface border t-border shadow-lg p-8 md:p-12 relative">
+          <div id="testimonial-stars" class="flex items-center justify-center gap-1 t-primary-text mb-4" aria-label="5 out of 5 stars">
+            <span class="material-symbols-outlined star-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined star-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined star-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined star-fill" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined star-fill" aria-hidden="true">star</span>
+          </div>
+          <blockquote id="testimonial-quote" class="font-headline text-headline-md t-text text-balance min-h-[100px] flex items-center justify-center" data-design-text-token="headline-md">
+            “The wood-fired sea bass and candlelit courtyard felt like an evening by the sea—effortless, warm, and unforgettable.”
+          </blockquote>
+          <div class="mt-6">
+            <p id="testimonial-author" class="font-body text-title-md t-text" data-design-text-token="title-md">Elena Rostova</p>
+            <p id="testimonial-role" class="font-body text-body-sm t-text-muted" data-design-text-token="body-sm">Anniversary Dinner · West Bay</p>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 mt-8">
+            <button id="test-prev" type="button" aria-label="Previous testimonial" class="w-10 h-10 rounded-full t-surface border t-border flex items-center justify-center t-text hover:opacity-75 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </button>
+            <div id="test-dots" class="flex items-center gap-2"></div>
+            <button id="test-next" type="button" aria-label="Next testimonial" class="w-10 h-10 rounded-full t-surface border t-border flex items-center justify-center t-text hover:opacity-75 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 12: EVENTS & PRIVATE DINING -->
+    <section id="events" class="py-16 md:py-24 px-5 md:px-8 max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6 reveal-up">
+          <span class="eyebrow t-primary-text" data-design-text-token="label-md">Private Dining &amp; Events</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md t-text" data-design-text-token="display-md">
+            Host Your Milestone in Private Elegance
+          </h2>
+<p class="ar-line"><bdi lang="ar">المناسبات الخاصة</bdi></p>
+          <p class="font-body text-body-md t-text-muted text-pretty" data-design-text-token="body-md">
+            From intimate majlis dinners for 12 to full courtyard buyouts for 75, our events director tailors bespoke tasting menus, floral styling, and mocktail pairings.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-xl t-surface border t-border p-4">
+              <h3 class="font-headline text-title-lg t-text" data-design-text-token="title-lg">Birthday Celebrations</h3>
+              <p class="font-body text-body-sm t-text-muted mt-1" data-design-text-token="body-sm">Custom pastry cakes and dedicated table service.</p>
+            </div>
+            <div class="rounded-xl t-surface border t-border p-4">
+              <h3 class="font-headline text-title-lg t-text" data-design-text-token="title-lg">Corporate Events</h3>
+              <p class="font-body text-body-sm t-text-muted mt-1" data-design-text-token="body-sm">Discreet AV-ready salon for executive dinners.</p>
+            </div>
+            <div class="rounded-xl t-surface border t-border p-4">
+              <h3 class="font-headline text-title-lg t-text" data-design-text-token="title-lg">Wedding Celebrations</h3>
+              <p class="font-body text-body-sm t-text-muted mt-1" data-design-text-token="body-sm">Rehearsal dinners and sunlit courtyard receptions.</p>
+            </div>
+            <div class="rounded-xl t-surface border t-border p-4">
+              <h3 class="font-headline text-title-lg t-text" data-design-text-token="title-lg">Private Parties</h3>
+              <p class="font-body text-body-sm t-text-muted mt-1" data-design-text-token="body-sm">Mocktail bar, Arabic coffee and passed mezze.</p>
+            </div>
+          </div>
+          <div class="pt-2">
+            <a href="#reservation" class="inline-flex items-center gap-2 rounded-full t-primary-bg px-6 py-3 shadow-sm transition duration-state-change active:scale-95">
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Send Event Enquiry</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 reveal-up">
+          <div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVb7-PDKsAASkONEL0fTzZzJrSkIRPyG-F_ZCLXOF6nuSDRimIhsnR3zv5kqDSxnFHIei-T5YuGXwKq60ASFn5sAUJ-xCzHFCE9nCwELXyJIciRj4C_wkt-WuZ1cMS13-P_oFgb5cEvbz5qCtwltQEOJPqGjoeibR-omupiLagkswT5aSwEj7A8pXvgNm951ILniysVaEBeq_74HL7SP8G3i3LrkjrKG3FcTKZvb8QcVqbcsnMfWG_a6V-Jw" alt="Private majlis event space" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 13: SPECIAL OFFERS -->
+    <section id="offers" class="py-16 md:py-24 t-surface-alt">
+      <div class="max-w-7xl mx-auto px-5 md:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+          <span class="eyebrow t-primary-text" data-design-text-token="label-md">Seasonal Invitations</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2" data-design-text-token="display-md">Curated Dining Offers</h2>
+<p class="ar-line"><bdi lang="ar">عروض الموسم</bdi></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-2xl t-surface border t-border p-7 shadow-sm flex flex-col justify-between gap-6 h-full reveal-up">
+            <div>
+              <span class="inline-block rounded-full t-accent-bg px-3.5 py-1 font-body text-label-sm uppercase tracking-wider mb-4" data-design-text-token="label-sm">Seasonal Tasting</span>
+              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Winter Harvest Menu</h3>
+              <p class="font-body text-body-md t-text-muted mt-2" data-design-text-token="body-md">Seven courses celebrating black truffle, wild mushrooms, and coastal line-caught fish.</p>
+            </div>
+            <div class="pt-4 border-t t-border flex items-center justify-between">
+              <span class="font-headline text-title-lg t-primary-text tabular-nums" data-design-text-token="title-lg">QAR 530 / guest</span>
+              <a href="#reservation" class="rounded-full t-primary-bg px-4 py-2 font-body text-label-md">Reserve</a>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-2xl t-surface border t-border p-7 shadow-sm flex flex-col justify-between gap-6 h-full reveal-up">
+            <div>
+              <span class="inline-block rounded-full t-accent-bg px-3.5 py-1 font-body text-label-sm uppercase tracking-wider mb-4" data-design-text-token="label-sm">Lunch Special</span>
+              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Midday Express Lunch</h3>
+              <p class="font-body text-body-md t-text-muted mt-2 text-balance" data-design-text-token="body-md">Two-course wood-fired lunch with a house mocktail, Tue–Thu.</p>
+            </div>
+            <div class="pt-4 border-t t-border flex items-center justify-between">
+              <span class="font-headline text-title-lg t-primary-text tabular-nums" data-design-text-token="title-lg">QAR 195 / guest</span>
+              <a href="#reservation" class="rounded-full t-primary-bg px-4 py-2 font-body text-label-md">Reserve</a>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-2xl t-surface border t-border p-7 shadow-sm flex flex-col justify-between gap-6 h-full reveal-up">
+            <div>
+              <span class="inline-block rounded-full t-accent-bg px-3.5 py-1 font-body text-label-sm uppercase tracking-wider mb-4" data-design-text-token="label-sm">Family Package</span>
+              <h3 class="font-headline text-headline-md t-text" data-design-text-token="headline-md">Friday Family Feast</h3>
+              <p class="font-body text-body-md t-text-muted mt-2 text-balance" data-design-text-token="body-md">Whole roasted sea bass, saffron risotto, artisanal burrata, and dessert platter for four.</p>
+            </div>
+            <div class="pt-4 border-t t-border flex items-center justify-between">
+              <span class="font-headline text-title-lg t-primary-text tabular-nums" data-design-text-token="title-lg">QAR 875 / table</span>
+              <a href="#reservation" class="rounded-full t-primary-bg px-4 py-2 font-body text-label-md">Reserve</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 14: RESERVATION SECTION -->
+    <section id="reservation" class="py-16 md:py-24 px-5 md:px-8 max-w-5xl mx-auto">
+      <div class="rounded-2xl t-surface border t-border shadow-xl p-6 sm:p-10 md:p-14 reveal-up">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="eyebrow t-primary-text" data-design-text-token="label-md">Table Reservations</span>
+          <h2 class="font-headline text-display-md-mobile md:text-display-md t-text mt-2" data-design-text-token="display-md">Reserve Your Evening</h2>
+<p class="ar-line"><bdi lang="ar">احجز طاولتك</bdi></p>
+          <p class="font-body text-body-md t-text-muted mt-2" data-design-text-token="body-md">Instant confirmation for parties up to 8 guests. For private majlis events, note your occasion below.</p>
+        </div>
+
+        <form id="reservation-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md t-text" data-design-text-token="label-md">Full Name *</span>
+            <input id="res-name" type="text" required placeholder="Clara Vance" class="w-full rounded-lg border t-border t-bg px-4 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <span id="err-name" class="hidden font-body text-body-sm text-light-error" role="alert">Please enter your full name.</span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md t-text" data-design-text-token="label-md">Email Address *</span>
+            <input id="res-email" type="email" required placeholder="clara@example.com" class="w-full rounded-lg border t-border t-bg px-4 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <span id="err-email" class="hidden font-body text-body-sm text-light-error" role="alert">Please enter a valid email address.</span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md t-text" data-design-text-token="label-md">Phone Number *</span>
+            <input id="res-phone" type="tel" required placeholder="+974 5000 0000" class="w-full rounded-lg border t-border t-bg px-4 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <span id="err-phone" class="hidden font-body text-body-sm text-light-error" role="alert">Please enter a contact phone number.</span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md t-text" data-design-text-token="label-md">Number of Guests *</span>
+            <select id="res-guests" class="w-full rounded-lg border t-border t-bg px-4 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="2">2 Guests</option>
+              <option value="4" selected>4 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">8 Guests</option>
+              <option value="12+">Private Dining (12+ Guests)</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md t-text" data-design-text-token="label-md">Reservation Date *</span>
+            <input id="res-date" type="date" required class="w-full rounded-lg border t-border t-bg px-4 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <span id="err-date" class="hidden font-body text-body-sm text-light-error" role="alert">Please select a date.</span>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md t-text" data-design-text-token="label-md">Preferred Time *</span>
+            <select id="res-time" class="w-full rounded-lg border t-border t-bg px-4 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <option value="5:30 PM">5:30 PM</option>
+              <option value="6:30 PM">6:30 PM</option>
+              <option value="7:30 PM" selected>7:30 PM</option>
+              <option value="8:30 PM">8:30 PM</option>
+              <option value="9:15 PM">9:15 PM</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5 sm:col-span-2">
+            <span class="font-body text-label-md t-text" data-design-text-token="label-md">Special Requests &amp; Dietary Notes</span>
+            <textarea id="res-notes" rows="3" placeholder="Allergies, courtyard seating preference, or celebration notes..." class="w-full rounded-lg border t-border t-bg px-4 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary"></textarea>
+          </label>
+
+          <div class="sm:col-span-2 flex justify-center pt-2">
+            <button id="res-submit-btn" type="submit" class="inline-flex items-center justify-center gap-2 rounded-full t-primary-bg px-8 py-4 shadow-md transition duration-state-change active:scale-95 w-full sm:w-auto">
+              <span id="res-submit-label" class="font-body text-label-lg" data-design-text-token="label-lg">Confirm Reservation</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Panel -->
+        <div id="reservation-success" hidden class="text-center py-8 flex flex-col items-center gap-4">
+          <span class="w-14 h-14 rounded-full t-accent-bg flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          </span>
+          <h3 class="font-headline text-headline-lg t-text" data-design-text-token="headline-lg">Table Confirmed</h3>
+          <p id="res-confirm-summary" class="font-body text-body-lg t-text-muted max-w-md" data-design-text-token="body-lg"></p>
+          <button id="res-new-btn" type="button" class="mt-2 rounded-full border t-border px-6 py-2.5 font-body text-label-lg t-text hover:opacity-75">Modify or Book Another</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 15: LOCATION & CONTACT -->
+    <section id="contact" class="py-16 md:py-24 t-surface-alt">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div class="lg:col-span-5 rounded-2xl t-surface border t-border p-8 flex flex-col justify-between gap-6">
+          <div>
+            <span class="eyebrow t-primary-text" data-design-text-token="label-md">Visit Us</span>
+            <h2 class="font-headline text-headline-lg t-text mt-2" data-design-text-token="headline-lg">Doha, Qatar</h2>
+<p class="ar-line"><bdi lang="ar">زورونا في الدوحة</bdi></p>
+            <p class="font-body text-body-md t-text-muted mt-3" data-design-text-token="body-md">Add your street address, Doha</p>
+
+            <div class="flex flex-col gap-3 mt-6 pt-6 border-t t-border text-body-md">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined t-primary-text" aria-hidden="true">call</span>
+                <span class="tabular-nums" data-design-text-token="body-md">+974 0000 0000</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined t-primary-text" aria-hidden="true">mail</span>
+                <span data-design-text-token="body-md">concierge@skyfood.example</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined t-primary-text" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-md">Tue–Sun · Dinner from 5:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-4">
+            <a href="https://maps.google.com/?q=Doha+Qatar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full t-primary-bg px-5 py-2.5 font-body text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+              <span>Directions</span>
+            </a>
+            <a href="#reservation" class="inline-flex items-center gap-2 rounded-full t-accent-bg px-5 py-2.5 font-body text-label-lg">
+              <span>WhatsApp Concierge</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Styled Interactive Map Placeholder -->
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border t-border t-surface relative min-h-[320px] flex items-center justify-center">
+          <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(var(--t-primary) 1px, transparent 1px); background-size: 24px 24px;"></div>
+          <div class="relative z-10 text-center p-6 rounded-2xl t-surface border t-border shadow-lg max-w-xs">
+            <span class="w-12 h-12 rounded-full t-primary-bg inline-flex items-center justify-center mb-3 shadow-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+            </span>
+            <h3 class="font-headline text-title-lg t-text" data-design-text-token="title-lg">Skyfood</h3>
+            <p class="font-body text-body-sm t-text-muted mt-1" data-design-text-token="body-sm">Doha · Valet Parking Available</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 16: NEWSLETTER -->
+    <section id="newsletter" class="py-16 md:py-20 px-5 md:px-8 max-w-4xl mx-auto text-center">
+      <span class="eyebrow t-primary-text" data-design-text-token="label-md">The Majlis Letter</span>
+      <h2 class="font-headline text-headline-lg t-text mt-2" data-design-text-token="headline-lg">Seasonal Menus &amp; Chef Dinners</h2>
+<p class="ar-line"><bdi lang="ar">النشرة الموسمية</bdi></p>
+      <p class="font-body text-body-md t-text-muted mt-2 mb-6" data-design-text-token="body-md">Receive quarterly menu previews and early invitations to private chef’s-table evenings.</p>
+      <form id="newsletter-form" class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
+        <input id="news-email" type="email" required placeholder="you@example.com" aria-label="Email for newsletter" class="w-full rounded-full border t-border t-surface px-5 py-3 font-body text-body-md t-text focus:outline-none focus:ring-2 focus:ring-light-primary">
+        <button type="submit" class="w-full sm:w-auto rounded-full t-primary-bg px-7 py-3 font-body text-label-lg whitespace-nowrap">Subscribe</button>
+      </form>
+      <p id="news-feedback" hidden class="font-body text-body-sm t-primary-text mt-3">Thank you — you are on the guest list for our next dispatch.</p>
+    </section>
+  </main>
+
+  <!-- SCENE 17: PREMIUM FOOTER -->
+  <footer class="t-dark-section py-14 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-4 flex flex-col gap-3">
+        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Skyfood</span>
+        <p class="font-body text-body-sm opacity-75 max-w-xs" data-design-text-token="body-sm">
+          Wood-fired Arabian and Mediterranean dining in Doha.
+        </p>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2">
+        <span class="font-body text-label-md uppercase tracking-wider opacity-60 mb-1" data-design-text-token="label-md">Explore</span>
+        <a href="#about" class="font-body text-body-sm opacity-80 hover:opacity-100">Our Story</a>
+        <a href="#menu" class="font-body text-body-sm opacity-80 hover:opacity-100">Seasonal Menu</a>
+        <a href="#gallery" class="font-body text-body-sm opacity-80 hover:opacity-100">Gallery</a>
+        <a href="#reservation" class="font-body text-body-sm opacity-80 hover:opacity-100">Reservations</a>
+      </div>
+      <div class="md:col-span-4 flex flex-col gap-2">
+        <span class="font-body text-label-md uppercase tracking-wider opacity-60 mb-1" data-design-text-token="label-md">Hours &amp; Contact</span>
+        <span class="font-body text-body-sm opacity-80" data-design-text-token="body-sm">Doha, Qatar</span>
+        <span class="font-body text-body-sm opacity-80 tabular-nums" data-design-text-token="body-sm">+974 0000 0000</span>
+        <span class="font-body text-body-sm opacity-80" data-design-text-token="body-sm">Tue–Sun · 5:00 PM – 11:00 PM</span>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-5 md:px-8 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-body-sm opacity-60">
+      <span>© <span id="footer-year">2026</span> Skyfood. All rights reserved.</span>
+      <span>Crafted with seasonal ingredients &amp; warm hospitality.</span>
+    </div>
+    <p class="wordmark" aria-hidden="true"><bdi lang="ar">سكاي فود</bdi></p>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Image preview" class="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+    <button id="lightbox-close" type="button" aria-label="Close image preview" class="absolute top-5 right-5 w-11 h-11 rounded-full glass-card text-light-on-primary flex items-center justify-center hover:bg-white/20 transition-colors">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
+    </button>
+    <button id="lightbox-prev" type="button" aria-label="Previous image" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full glass-card text-light-on-primary flex items-center justify-center hover:bg-white/20 transition-colors">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+    </button>
+    <button id="lightbox-next" type="button" aria-label="Next image" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full glass-card text-light-on-primary flex items-center justify-center hover:bg-white/20 transition-colors">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+    </button>
+    <div class="max-w-4xl w-full flex flex-col items-center gap-4 px-10">
+      <img id="lightbox-img" src alt class="max-h-[76vh] w-auto rounded-2xl object-contain shadow-2xl">
+      <div class="flex flex-col items-center gap-1 text-center">
+        <p id="lightbox-caption" class="font-body text-body-md text-light-on-primary"></p>
+        <span id="lightbox-counter" class="font-body text-label-sm text-light-on-primary/70 tabular-nums"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. ALL 10 SELECTABLE THEMES
+      const THEMES = [
+        { id: 'warm-earth', name: 'Warm Earth', primary: '#98391D', hover: '#B85032', onPrimary: '#FFFFFF', accent: '#4B6348', onAccent: '#FFFFFF', bg: '#FFF8F6', surface: '#FFFFFF', surfaceAlt: '#FEE9E4', text: '#241916', muted: '#57423D', border: '#DDC0B9', darkBg: '#1B110E' },
+        { id: 'luxury', name: 'Luxury', primary: '#6B1D2F', hover: '#82263C', onPrimary: '#FFFFFF', accent: '#D8BC8E', onAccent: '#2A1810', bg: '#FAF7F4', surface: '#FFFFFF', surfaceAlt: '#F3ECE5', text: '#24161A', muted: '#5C474D', border: '#DFD2C8', darkBg: '#1B0D11' },
+        { id: 'modern-corporate', name: 'Modern Corp', primary: '#1B365D', hover: '#26497A', onPrimary: '#FFFFFF', accent: '#D96B27', onAccent: '#FFFFFF', bg: '#F7F9FC', surface: '#FFFFFF', surfaceAlt: '#EBF0F7', text: '#111827', muted: '#4B5563', border: '#D1DAE6', darkBg: '#0F1A2B' },
+        { id: 'nature', name: 'Nature', primary: '#1F4E3D', hover: '#2B6852', onPrimary: '#FFFFFF', accent: '#C97B84', onAccent: '#FFFFFF', bg: '#F6F9F7', surface: '#FFFFFF', surfaceAlt: '#E9F1EC', text: '#13241D', muted: '#475D53', border: '#C9D9D0', darkBg: '#0E221B' },
+        { id: 'minimal', name: 'Minimal', primary: '#171717', hover: '#333333', onPrimary: '#FFFFFF', accent: '#F5F2EB', onAccent: '#171717', bg: '#FAFAFA', surface: '#FFFFFF', surfaceAlt: '#F0EFEA', text: '#171717', muted: '#525252', border: '#E0DED7', darkBg: '#141414' },
+        { id: 'ocean', name: 'Ocean', primary: '#0F5E63', hover: '#157A80', onPrimary: '#FFFFFF', accent: '#E06D53', onAccent: '#FFFFFF', bg: '#F5FAFA', surface: '#FFFFFF', surfaceAlt: '#E6F2F2', text: '#0F2426', muted: '#425E61', border: '#C4D9DB', darkBg: '#092629' },
+        { id: 'creative', name: 'Creative', primary: '#533480', hover: '#68449E', onPrimary: '#FFFFFF', accent: '#E0B034', onAccent: '#1D1426', bg: '#FAF8FC', surface: '#FFFFFF', surfaceAlt: '#F0EBF7', text: '#1E1429', muted: '#58496B', border: '#D9CEE8', darkBg: '#191026' },
+        { id: 'soft-luxury', name: 'Soft Luxury', primary: '#5C4033', hover: '#735142', onPrimary: '#FFFFFF', accent: '#C9969B', onAccent: '#2A181B', bg: '#FBF8F6', surface: '#FFFFFF', surfaceAlt: '#F4ECE8', text: '#261B16', muted: '#635148', border: '#E2D4CC', darkBg: '#211712' },
+        { id: 'fresh', name: 'Fresh', primary: '#1D6A57', hover: '#25856D', onPrimary: '#FFFFFF', accent: '#2B2D2F', onAccent: '#FFFFFF', bg: '#F5FAF8', surface: '#FFFFFF', surfaceAlt: '#E6F2EE', text: '#142420', muted: '#475C57', border: '#C6DBD5', darkBg: '#0F241F' },
+        { id: 'elegant', name: 'Elegant', primary: '#4A5332', hover: '#5F6B41', onPrimary: '#FFFFFF', accent: '#EAE2D0', onAccent: '#242918', bg: '#FAF9F5', surface: '#FFFFFF', surfaceAlt: '#F1EEE4', text: '#222618', muted: '#575C48', border: '#DAD5C5', darkBg: '#1C2013' }
+      ];
+
+      function applyTheme(themeId) {
+        const t = THEMES.find(item => item.id === themeId) || THEMES[0];
+        const r = document.documentElement.style;
+        r.setProperty('--t-primary', t.primary);
+        r.setProperty('--t-primary-hover', t.hover);
+        r.setProperty('--t-on-primary', t.onPrimary);
+        r.setProperty('--t-accent', t.accent);
+        r.setProperty('--t-on-accent', t.onAccent);
+        r.setProperty('--t-bg', t.bg);
+        r.setProperty('--t-surface', t.surface);
+        r.setProperty('--t-surface-alt', t.surfaceAlt);
+        r.setProperty('--t-text', t.text);
+        r.setProperty('--t-text-muted', t.muted);
+        r.setProperty('--t-border', t.border);
+        r.setProperty('--t-dark-bg', t.darkBg);
+
+        const label = document.getElementById('active-theme-label');
+        if (label) label.textContent = t.name;
+
+        try { localStorage.setItem('skyfood_theme', t.id); } catch (e) {}
+      }
+
+      // Render Theme Switcher Grid
+      const themeGrid = document.getElementById('theme-grid');
+      if (themeGrid) {
+        THEMES.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flex items-center gap-2 rounded-xl border t-border p-2 text-left hover:opacity-80 transition-opacity';
+          btn.innerHTML = `<span class="flex -space-x-1 shrink-0"><span class="w-4 h-4 rounded-full border border-white/40" style="background:${t.primary}"></span><span class="w-4 h-4 rounded-full border border-white/40" style="background:${t.accent}"></span></span><span class="font-body text-label-sm t-text truncate">${t.name}</span>`;
+          btn.addEventListener('click', () => {
+            applyTheme(t.id);
+            document.getElementById('theme-popover').hidden = true;
+          });
+          themeGrid.appendChild(btn);
+        });
+      }
+
+      // Restore saved theme
+      let savedTheme = 'warm-earth';
+      try { savedTheme = localStorage.getItem('skyfood_theme') || 'warm-earth'; } catch (e) {}
+      applyTheme(savedTheme);
+
+      // Theme Popover Toggle
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themePopover = document.getElementById('theme-popover');
+      const themeClose = document.getElementById('theme-close-btn');
+      themeBtn?.addEventListener('click', () => {
+        const isHidden = themePopover.hidden;
+        themePopover.hidden = !isHidden;
+        themeBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      themeClose?.addEventListener('click', () => {
+        themePopover.hidden = true;
+        themeBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      // 2. STICKY GLASSMORPHISM NAVBAR ON SCROLL
+      const navbar = document.getElementById('main-navbar');
+      const brandName = document.getElementById('nav-brand-name');
+      const brandSub = document.getElementById('nav-brand-sub');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+
+      function updateNavScroll() {
+        const scrolled = window.scrollY > 40;
+        if (scrolled) {
+          navbar.classList.add('glass-nav-scrolled');
+          brandName?.classList.remove('text-light-on-primary');
+          brandName?.classList.add('t-text');
+          brandSub?.classList.remove('text-light-on-primary');
+          brandSub?.classList.add('t-text-muted');
+          navLinks.forEach(l => { l.classList.remove('text-light-on-primary'); l.classList.add('t-text'); });
+          themeBtn?.classList.remove('text-light-on-primary', 'glass-card');
+          themeBtn?.classList.add('t-text', 't-surface', 'border', 't-border');
+          mobileBtn?.classList.remove('text-light-on-primary', 'glass-card');
+          mobileBtn?.classList.add('t-text', 't-surface', 'border', 't-border');
+        } else {
+          navbar.classList.remove('glass-nav-scrolled');
+          brandName?.classList.add('text-light-on-primary');
+          brandName?.classList.remove('t-text');
+          brandSub?.classList.add('text-light-on-primary');
+          brandSub?.classList.remove('t-text-muted');
+          navLinks.forEach(l => { l.classList.add('text-light-on-primary'); l.classList.remove('t-text'); });
+          themeBtn?.classList.add('text-light-on-primary', 'glass-card');
+          themeBtn?.classList.remove('t-text', 't-surface', 'border', 't-border');
+          mobileBtn?.classList.add('text-light-on-primary', 'glass-card');
+          mobileBtn?.classList.remove('t-text', 't-surface', 'border', 't-border');
+        }
+      }
+      window.addEventListener('scroll', updateNavScroll, { passive: true });
+      updateNavScroll();
+
+      // Mobile Drawer
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+      mobileBtn?.addEventListener('click', () => {
+        const opening = mobileDrawer.hidden;
+        mobileDrawer.hidden = !opening;
+        mobileBtn.setAttribute('aria-expanded', String(opening));
+        mobileIcon.textContent = opening ? 'close' : 'menu';
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.hidden = true;
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          mobileIcon.textContent = 'menu';
+        });
+      });
+
+      // 3. FOOD MENU DATA, CATEGORY TABS & DIETARY FILTERS
+      const MENU_DATA = {
+        starters: [
+          { name: 'Hummus Beiruti', ar: 'حمص بيروتي', price: 'QAR 38', desc: 'Stone-ground chickpeas, tahini, parsley, garlic and olive oil, with warm bread.', img: '', veg: true, spicy: false, gf: false },
+          { name: 'Roasted Fig & Burrata', ar: 'بوراتا بالتين المشوي', price: 'QAR 85', desc: 'Creamy Pugliese burrata, charred mission figs, toasted pistachios, wildflower honey.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8', veg: true, spicy: false, gf: true },
+          { name: 'Truffle Wagyu Tartare', ar: 'تارتار واغيو بالكمأة', price: 'QAR 125', desc: 'Hand-cut A5 wagyu, shaved black truffle, cured yolk, grilled sourdough.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAx4wWSjjuCxexGpVVrDEPezGkj6f68sd4dwxZK2n0S2S6expDnpHtyNzF7c1GyA8jnC_Jzonu17dhQjI1PhgSCdiXc0TtRKMWPURw4QlTLrG2ocGck4oq68wXlHdhYnVZDfWDZVHyMuF8UVsDla-LQYLITDhNNj3XCbfw4oKXHQ7r44zKFi7Y3ULmDV3iBc--3oIxEsJ1BLwX8AWYM--ro_5bEu_amI114c75q0ngBtYIKJe3hbrca9gqnDA', veg: false, spicy: false, gf: false },
+          { name: 'Charred Octopus Carpaccio', ar: 'كارباتشيو الأخطبوط المشوي', price: 'QAR 95', desc: 'Wood-grilled Spanish octopus, Calabrian chili oil, preserved lemon.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ', veg: false, spicy: true, gf: true },
+          { name: 'Hearth-Baked Focaccia', ar: 'فوكاتشا من الفرن', price: 'QAR 50', desc: '48-hour fermented rosemary focaccia, whipped ricotta, flaky sea salt.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA', veg: true, spicy: false, gf: false }
+        ],
+        mains: [
+          { name: 'Chicken Machboos', ar: 'مجبوس دجاج', price: 'QAR 95', desc: 'Spiced Gulf rice with slow-cooked chicken, dried lime and daqoos sauce.', img: '', veg: false, spicy: false, gf: true },
+          { name: '14-Day Dry-Aged Duck', ar: 'بط معتّق ١٤ يوماً', price: 'QAR 235', desc: 'Roasted over olive wood, blackberry reduction, smoked parsnip purée.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCRh89v6ngjZ8kf7hBz4TWUdsJNdQnJvIa11_vdGDyTiLRGSYTfxnVu_z4qMapS2ytPOTvusBpbF5IarmAZG0fR0eOT3T6pSjwmCj09T6Cbc90I_DufyM1ZrZLAol2x_CFmubFA5JU_53w6Ag_7b2l0uPtbtkyVPvPdqZsQgcJ8ESx4bB_-vb8BGiFZ4pVO5tWyBV9hUuFA8eRWx_6ImdOjIVGMGZhC34MPOFi0hnWKtLjCndvaRfNB9Wp9', veg: false, spicy: false, gf: true },
+          { name: 'Saffron Scallop Risotto', ar: 'ريزوتو الإسقلوب بالزعفران', price: 'QAR 155', desc: 'Acquerello carnaroli rice, seared Hokkaido scallops, aged Parmigiano.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoWh_896DU7Om9R1uhIWDZWdVJ_o0Leo13bv44glX2RQyQgo2hOT90TmSChasnaJGZM2tg4rwlgsMj2sS8df7CjS0QNLe7CV78_zy9S086BwPhTcwBPxyxlwszJ37b24OPd-5RtZmc-fgGNFNDHxJPESk9P0fQ7A8AuQOzIt5ddDNv4iCnNTm4BUcweySo0BX1FB_B1QvqaicIbBRfCBo-r8zqz9f6RESmxCOnyUQ9WlN1JWXXahs8lHrC3cn7', veg: false, spicy: false, gf: true },
+          { name: 'Braised Lamb Shank', ar: 'موزة لحم مطهوة ببطء', price: 'QAR 175', desc: 'Slow-cooked with Tuscan rosemary, spiced harissa jus, creamy polenta.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA', veg: false, spicy: true, gf: true }
+        ],
+        seafood: [
+          { name: 'Wood-Fired Sea Bass', ar: 'قاروص على الحطب', price: 'QAR 165', desc: 'Wild Mediterranean branzino, saffron fennel pollen, charred lemon.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ', veg: false, spicy: false, gf: true },
+          { name: 'Saffron Scallop Risotto', ar: 'ريزوتو الإسقلوب بالزعفران', price: 'QAR 155', desc: 'Hokkaido scallops seared crisp over golden saffron carnaroli.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoWh_896DU7Om9R1uhIWDZWdVJ_o0Leo13bv44glX2RQyQgo2hOT90TmSChasnaJGZM2tg4rwlgsMj2sS8df7CjS0QNLe7CV78_zy9S086BwPhTcwBPxyxlwszJ37b24OPd-5RtZmc-fgGNFNDHxJPESk9P0fQ7A8AuQOzIt5ddDNv4iCnNTm4BUcweySo0BX1FB_B1QvqaicIbBRfCBo-r8zqz9f6RESmxCOnyUQ9WlN1JWXXahs8lHrC3cn7', veg: false, spicy: false, gf: true },
+          { name: 'Calabrian Chili Prawns', ar: 'روبيان بالفلفل الحار', price: 'QAR 140', desc: 'Wild Baja prawns blistered in hearth embers with garlic confit.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAiWSkbh0KScoqDlELd4RqZLZsaAVh85dXqVQIDMewcuXpvBEut2bbYq9xDdneK6FPMUM-SfkFn1t5qgFTNdFjDRQugBpavQtUdC3Xh7uujU4XJ1ynntpHiyY9wyc5z5gHsn1LwXIhCVw6vk0MLwfMuB0gaobB23HoaXn0uBkcxayaUSdS540Cq-vMfUv9UpIHE2-OvfEtSNXgGv1wZHKYnuNfnOaoVhdwyyA6xIhDlYMm68MXtSQ', veg: false, spicy: true, gf: true }
+        ],
+        vegetarian: [
+          { name: 'Roasted Fig & Burrata', ar: 'بوراتا بالتين المشوي', price: 'QAR 85', desc: 'Pugliese burrata, caramelized black mission figs, aged balsamic.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8', veg: true, spicy: false, gf: true },
+          { name: 'Charred Cauliflower Steak', ar: 'ستيك القرنبيط المشوي', price: 'QAR 115', desc: 'Tahini almond cream, spiced pomegranate molasses, crispy capers.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4jdTLf1yqnOJ5BBwAbwbHeeYC41E4adW6yI0wWHmc--4X6_LemXNahSmpZRrBvyjOn_RPRUgqBMK0SYiqsI2jIJl6y-80MuULOrQBDBvguZTHPO3XyIDEsgkChUGQj73pbSu8nawsjBxk7dss0P0QR8l1tj61i6WL6eWkuz7O1rJPOYrHzZs4BEC1ZPI3HawQQljgmjVTMyGKReY88mxdFX3xt7DiiHkKOqnyzuzt2Y1jj2D2ZPtzcqMRCA', veg: true, spicy: true, gf: true }
+        ],
+        desserts: [
+          { name: 'Umm Ali', ar: 'أم علي', price: 'QAR 45', desc: 'Warm pastry pudding with milk, pistachios, almonds and raisins.', img: '', veg: true, spicy: false, gf: false },
+          { name: 'Luqaimat', ar: 'لقيمات', price: 'QAR 38', desc: 'Golden dumplings with date syrup and toasted sesame.', img: '', veg: true, spicy: false, gf: false },
+          { name: 'Fig Mille-Feuille', ar: 'ميل فوي التين', price: 'QAR 75', desc: 'Caramelized puff pastry, Bronte pistachio crémeux, edible gold leaf.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC1WoWDFzienpW9HAjs2wTWn4Y8Xz1GDjuxEN_7VgeW_X5XhaTPr_LiA71SSxxVgl2w91eEdrz9NXgGeFJm-8L4FDHnoJ0iHEMo6Vudz3ji7p4o8a1cKK3bOi6vvY3eg0UWCvzTFGorYKhCJIPkNLkY3aew2kMexJuT-Vgk6cygc9qsxosuzYnQ2aozBTIPML48jQtifHi1kLYMcHM2nc4WYae4gLDCgjuEuqCUfeXFTRfXYjS7bUKcrW93VMVH', veg: true, spicy: false, gf: false },
+          { name: 'Olive Oil Citrus Tart', ar: 'تارت الحمضيات بزيت الزيتون', price: 'QAR 65', desc: 'Meyer lemon curd, toasted pine nut crust, crème fraîche gelato.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBmCxDbZbLPqJAbkqBNEh-n5L2bP6gcGJKeF5nVk0hS0bBYymHOafBMzqk8g-OyCcP9l0AeOy_0Rf4eiOtpPxW5O9qKUrzVjHTqdWabVYNP8HfD3Fl-1PLOsreV6Kqa8NyWJGCFGU6u2k4Xi5yOKYtV5-zM8yqV_IBzuBpmbDdOIxj-v0SEGF61BW29ZRy7M49O_m9Ujy8WjGBd0KaBP1ZgRTF7iewYkoa4xsBsnGGRZOHaeTRmDV7vnw8', veg: true, spicy: false, gf: true }
+        ],
+        beverages: [
+          { name: 'Karak Chai', ar: 'شاي كرك', price: 'QAR 18', desc: 'Strong black tea simmered with milk and cardamom.', img: '', veg: true, spicy: false, gf: true },
+          { name: 'Pomegranate Rosemary Cooler', ar: 'عصير الرمان بإكليل الجبل', price: 'QAR 45', desc: 'Fresh pomegranate, smoked rosemary, lime and sparkling water.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA', veg: true, spicy: false, gf: true },
+          { name: 'Saffron Citrus Spritz', ar: 'مشروب الحمضيات بالزعفران', price: 'QAR 65', desc: 'Non-alcoholic blood orange botanicals, saffron syrup, sparkling mineral.', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeSl4hPET8y2PSj5qTs0xkjcCmzdc2_bZ58m3p3GKB5kjY4b0hAahWh0simJa30xutemEdGQAx7zRGmIenJXm_8dDIAwcAEKEup6qxK85D-1v9LfGoeDG42oZ03ub2EFjc2T5meGYxcOfb1qBibMfV7y4b-wqcvXygiBpO_CjVA7MTh7ip9nzlkgzoAPdZHby-mi1E4axSOaJcqsw83ltSQFvcrmkr5TKqFOJGkrSswFaIadQwNA', veg: true, spicy: false, gf: true }
+        ]
+      };
+
+      const menuGrid = document.getElementById('menu-items-grid');
+      const menuCountLabel = document.getElementById('menu-count-label');
+      let activeMenuCategory = 'starters';
+      let activeDietary = 'all';
+
+      function renderMenu() {
+        const baseItems = MENU_DATA[activeMenuCategory] || MENU_DATA.starters;
+        const items = baseItems.filter(item => {
+          if (activeDietary === 'veg') return item.veg;
+          if (activeDietary === 'spicy') return item.spicy;
+          if (activeDietary === 'gf') return item.gf;
+          return true;
+        });
+
+        if (menuCountLabel) {
+          menuCountLabel.textContent = `${items.length} ${items.length === 1 ? 'Dish' : 'Dishes'}`;
+        }
+
+        menuGrid.style.opacity = '0';
+        setTimeout(() => {
+          if (!items.length) {
+            menuGrid.innerHTML = `
+              <div class="md:col-span-2 rounded-2xl t-surface border t-border p-10 text-center flex flex-col items-center gap-3">
+                <p class="font-headline text-headline-md t-text">No dishes match this dietary filter in the selected course.</p>
+                <button type="button" id="reset-dietary-btn" class="rounded-full t-primary-bg px-5 py-2 font-body text-label-md">Reset Dietary Filter</button>
+              </div>
+            `;
+            document.getElementById('reset-dietary-btn')?.addEventListener('click', () => {
+              document.querySelector('[data-dietary-filter="all"]')?.click();
+            });
+          } else {
+            menuGrid.innerHTML = items.map((item, i) => `
+              <article class="dish" style="--i:${i}">
+                <div class="dish-head">
+                  <h3>${item.name}</h3><span class="leader"></span><span class="price tabular-nums">${item.price}</span>
+                </div>
+                <span class="ar-name" lang="ar"><bdi>${item.ar}</bdi></span>
+                <p>${item.desc}</p>
+                <ul>${[item.veg && 'Vegetarian', item.spicy && 'Spiced', item.gf && 'Gluten-Free'].filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>
+              </article>
+            `).join('');
+          }
+          menuGrid.style.opacity = '1';
+        }, 120);
+      }
+
+      document.querySelectorAll('.menu-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.menu-tab').forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('t-primary-bg', 'shadow-sm');
+            t.classList.add('t-surface', 'border', 't-border', 't-text-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('t-primary-bg', 'shadow-sm');
+          tab.classList.remove('t-surface', 'border', 't-border', 't-text-muted');
+          activeMenuCategory = tab.dataset.menuTab;
+          renderMenu();
+        });
+      });
+
+      document.querySelectorAll('.dietary-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dietary-btn').forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('t-accent-bg', 'shadow-sm');
+            b.classList.add('t-surface', 'border', 't-border', 't-text-muted');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('t-accent-bg', 'shadow-sm');
+          btn.classList.remove('t-surface', 'border', 't-border', 't-text-muted');
+          activeDietary = btn.dataset.dietaryFilter;
+          renderMenu();
+        });
+      });
+
+      renderMenu();
+
+      // 4. GALLERY FILTER & LIGHTBOX NAVIGATION
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      const galleryFilterBtns = document.querySelectorAll('.gallery-filter-btn');
+      let visibleItems = galleryItems.slice();
+
+      galleryFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.galleryFilter;
+          galleryFilterBtns.forEach(b => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('t-primary-bg', 'shadow-sm');
+            b.classList.add('t-surface', 'border', 't-border', 't-text-muted');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.add('t-primary-bg', 'shadow-sm');
+          btn.classList.remove('t-surface', 'border', 't-border', 't-text-muted');
+
+          visibleItems = [];
+          galleryItems.forEach(item => {
+            const match = filter === 'all' || item.dataset.category === filter;
+            item.hidden = !match;
+            if (match) visibleItems.push(item);
+          });
+        });
+      });
+
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbCounter = document.getElementById('lightbox-counter');
+      const lbClose = document.getElementById('lightbox-close');
+      const lbPrev = document.getElementById('lightbox-prev');
+      const lbNext = document.getElementById('lightbox-next');
+      let currentLbIdx = 0;
+
+      function showLightboxAt(idx) {
+        if (!visibleItems.length) return;
+        currentLbIdx = (idx + visibleItems.length) % visibleItems.length;
+        const target = visibleItems[currentLbIdx];
+        lbImg.src = target.querySelector('img').src;
+        lbImg.alt = target.dataset.caption;
+        lbCap.textContent = target.dataset.caption;
+        if (lbCounter) lbCounter.textContent = `${currentLbIdx + 1} / ${visibleItems.length}`;
+        lightbox.hidden = false;
+      }
+
+      galleryItems.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = visibleItems.indexOf(btn);
+          showLightboxAt(idx >= 0 ? idx : 0);
+        });
+      });
+      lbPrev?.addEventListener('click', () => showLightboxAt(currentLbIdx - 1));
+      lbNext?.addEventListener('click', () => showLightboxAt(currentLbIdx + 1));
+      lbClose?.addEventListener('click', () => { lightbox.hidden = true; });
+      lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.hidden = true; });
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === 'Escape') lightbox.hidden = true;
+        if (e.key === 'ArrowLeft') showLightboxAt(currentLbIdx - 1);
+        if (e.key === 'ArrowRight') showLightboxAt(currentLbIdx + 1);
+      });
+
+      // 5. VIDEO EXPERIENCE PLAY/PAUSE WITH FALLBACK & PROGRESS
+      const videoBtn = document.getElementById('video-toggle-btn');
+      const videoIcon = document.getElementById('video-toggle-icon');
+      const videoPoster = document.getElementById('video-poster-img');
+      const videoBadge = document.getElementById('video-status-badge');
+      const videoChapter = document.getElementById('video-chapter-label');
+      const videoProgress = document.getElementById('video-progress-bar');
+      let isPlaying = false;
+      let progressVal = 0;
+      let progressTimer = null;
+
+      videoBtn?.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        videoIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        videoBadge.textContent = isPlaying ? 'Now Playing · Live Fire Hearth' : 'Behind the Pass · 01:45 Reel';
+        if (videoChapter) videoChapter.textContent = isPlaying ? 'Pause Kitchen Reel' : 'Play Kitchen Reel';
+        videoPoster.style.transform = isPlaying ? 'scale(1.08)' : 'scale(1)';
+
+        if (isPlaying) {
+          progressTimer = setInterval(() => {
+            progressVal = (progressVal + 2) % 102;
+            if (videoProgress) videoProgress.style.width = `${progressVal}%`;
+          }, 180);
+        } else {
+          clearInterval(progressTimer);
+        }
+      });
+
+      // 6. TESTIMONIALS CAROUSEL
+      const TESTIMONIALS = [
+        { quote: '“The wood-fired sea bass and candlelit courtyard felt like an evening by the sea—effortless, warm, and unforgettable.”', author: 'Elena Rostova', role: 'Anniversary Dinner · West Bay' },
+        { quote: '“Chef Julian’s dry-aged duck and the pomegranate cooler made our executive dinner the highlight of the year.”', author: 'Marcus Sterling', role: 'Private Majlis Event · Lusail' },
+        { quote: '“From the warm terracotta room to the fig mille-feuille, every detail feels thoughtful without ever feeling pretentious.”', author: 'Nadia Al-Mansoor', role: 'Weekend Tasting · The Pearl' }
+      ];
+      let testIdx = 0;
+      const tQuote = document.getElementById('testimonial-quote');
+      const tAuthor = document.getElementById('testimonial-author');
+      const tRole = document.getElementById('testimonial-role');
+      const tDots = document.getElementById('test-dots');
+
+      function renderTestimonial() {
+        const item = TESTIMONIALS[testIdx];
+        tQuote.textContent = item.quote;
+        tAuthor.textContent = item.author;
+        tRole.textContent = item.role;
+        tDots.innerHTML = TESTIMONIALS.map((_, i) => `<button type="button" aria-label="Show testimonial ${i + 1}" class="w-2.5 h-2.5 rounded-full transition-opacity ${i === testIdx ? 't-primary-bg' : 't-border border opacity-40'}"></button>`).join('');
+        tDots.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { testIdx = i; renderTestimonial(); }));
+      }
+      document.getElementById('test-prev')?.addEventListener('click', () => { testIdx = (testIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length; renderTestimonial(); });
+      document.getElementById('test-next')?.addEventListener('click', () => { testIdx = (testIdx + 1) % TESTIMONIALS.length; renderTestimonial(); });
+      renderTestimonial();
+
+      // 7. RESERVATION FORM VALIDATION & MOCK SUBMISSION
+      const resDateInput = document.getElementById('res-date');
+      const toISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const isMonday = iso => new Date(`${iso}T00:00`).getDay() === 1;
+      if (resDateInput) {
+        const d = new Date();
+        resDateInput.min = toISO(d);
+        d.setDate(d.getDate() + 2);
+        if (d.getDay() === 1) d.setDate(d.getDate() + 1);
+        if (!resDateInput.value) resDateInput.value = toISO(d);
+      }
+      const resForm = document.getElementById('reservation-form');
+      const resSuccess = document.getElementById('reservation-success');
+      const resSummary = document.getElementById('res-confirm-summary');
+      const resSubmitLabel = document.getElementById('res-submit-label');
+
+      resForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('res-name').value.trim();
+        const email = document.getElementById('res-email').value.trim();
+        const phone = document.getElementById('res-phone').value.trim();
+        const date = document.getElementById('res-date').value;
+        const time = document.getElementById('res-time').value;
+        const guests = document.getElementById('res-guests').value;
+
+        let valid = true;
+        const setErr = (id, show) => { document.getElementById(id).classList.toggle('hidden', !show); if (show) valid = false; };
+        setErr('err-name', name.length < 2);
+        setErr('err-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+        setErr('err-phone', phone.length < 7);
+        const dateError = !date ? 'Please select a date.'
+          : date < resDateInput.min ? 'Please choose today or a later date.'
+          : isMonday(date) ? 'We are closed on Mondays. Please choose another day.' : '';
+        if (dateError) document.getElementById('err-date').textContent = dateError;
+        setErr('err-date', dateError !== '');
+
+        if (!valid) return;
+
+        resSubmitLabel.textContent = 'Confirming Table...';
+        setTimeout(() => {
+          resForm.hidden = true;
+          resSuccess.hidden = false;
+          resSummary.textContent = `We look forward to welcoming ${name} for ${guests} guests on ${date} at ${time}. Confirmation sent to ${email}.`;
+          resSubmitLabel.textContent = 'Confirm Reservation';
+        }, 450);
+      });
+
+      document.getElementById('res-new-btn')?.addEventListener('click', () => {
+        resSuccess.hidden = true;
+        resForm.hidden = false;
+      });
+
+      // 8. NEWSLETTER FORM
+      document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('news-feedback').hidden = false;
+        document.getElementById('news-email').value = '';
+      });
+
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const counter = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+          if (!isIntersecting) return;
+          counter.unobserve(target);
+          const end = Number(target.dataset.countTarget), suffix = target.textContent.replace(/[0-9]/g, '');
+          const start = performance.now();
+          const tick = now => {
+            const p = Math.min(1, (now - start) / 1100);
+            target.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }), { threshold: 0.6 });
+        document.querySelectorAll('[data-count-target]').forEach(el => counter.observe(el));
+      }
+
+      const heroVideo = document.getElementById('hero-video');
+      const heroBtn = document.getElementById('hero-video-btn');
+      const syncHeroBtn = () => {
+        heroBtn.firstElementChild.textContent = heroVideo.paused ? 'play_arrow' : 'pause';
+        heroBtn.setAttribute('aria-label', heroVideo.paused ? 'Play background video' : 'Pause background video');
+      };
+      heroVideo.addEventListener('play', syncHeroBtn);
+      heroVideo.addEventListener('pause', syncHeroBtn);
+      heroBtn.addEventListener('click', () => heroVideo.paused ? heroVideo.play() : heroVideo.pause());
+      heroVideo.muted = true;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) heroVideo.play().catch(syncHeroBtn);
+
+      // 9. SCROLL REVEAL OBSERVER
+      const reveals = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => obs.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+
+
+</body></html>
